@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Caixa - Tamandaré Tintas</title>
+    
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#D32F2F">
+    <link rel="apple-touch-icon" href="../favicon.png">
+    <link rel="shortcut icon" type="image/png" href="../favicon.png">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --cor-primaria: #D32F2F; 
+            --cor-secundaria: #B71C1C;
+            --cor-texto: #1A202C;
+            --cor-fundo: #F7FAFC;
+            --border-color: #E2E8F0;
+            --card-bg: #FFFFFF;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            margin: 0;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            margin: 20px auto;
+        }
+
+        .header-app {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .header-app img { max-width: 160px; margin-bottom: 10px; }
+        .header-app h1 { font-size: 24px; margin: 0; color: var(--cor-primaria); }
+        .header-app p { color: #718096; margin: 5px 0 0; font-size: 14px; }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 24px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            margin-bottom: 20px;
+        }
+
+        .grid-header {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 15px;
+        }
+        .full-width { grid-column: span 2; }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 18px;
+            color: var(--cor-secundaria);
+            border-bottom: 2px solid #FEE2E2;
+            padding-bottom: 8px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+            color: #4A5568;
+        }
+
+        input[type="text"], input[type="date"], input[type="number"], select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 15px;
+            background-color: #F8FAFC;
+            transition: all 0.2s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--cor-primaria);
+            background-color: #fff;
+            box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.1);
+        }
+
+        .checklist-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: center;
+            background: #fff;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .check-item:hover { border-color: var(--cor-primaria); }
+        .check-item input { margin-right: 12px; accent-color: var(--cor-primaria); width: 18px; height: 18px; }
+        .check-item span { font-size: 14px; font-weight: 500; }
+
+        .box-destaque {
+            background: #FFF5F5;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--cor-primaria);
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            margin: 10px 0;
+        }
+
+        .btn-main {
+            width: 100%;
+            padding: 18px;
+            background: var(--cor-primaria);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(211, 47, 47, 0.3);
+            transition: 0.3s;
+        }
+        .btn-main:hover { background: var(--cor-secundaria); transform: translateY(-2px); }
+        .btn-main:disabled { background: #CBD5E0; cursor: not-allowed; }
+
+        .alerta-mensagem {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            display: none;
+        }
+        .alerta-erro { background: #FED7D7; color: #9B2C2C; border: 1px solid #FEB2B2; }
+        .alerta-sucesso { background: #C6F6D5; color: #22543D; border: 1px solid #9AE6B4; text-align: center; }
+
+        @media (max-width: 600px) {
+            .grid-header, .checklist-grid { grid-template-columns: 1fr; }
+            .full-width { grid-column: span 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header-app">
+            <img src="../logo-tamandare.png" alt="Tamandaré Tintas" onerror="this.src='https://via.placeholder.com/200x60?text=Tamandare+Tintas'">
+            <h1>Controle de Caixa</h1>
+            <p>Auditoria Operacional e Gerencial</p>
+        </header>
+
+        <div id="msg-erro" class="alerta-mensagem alerta-erro"></div>
+        <div id="msg-sucesso" class="alerta-mensagem alerta-sucesso">
+            <div style="font-size: 40px; margin-bottom: 10px;">✅</div>
+            <strong>Auditoria Registrada com Sucesso!</strong><br>
+            <button class="btn-main" onclick="resetForm()" style="margin-top:20px; background-color: #2D3748; font-size: 14px; padding: 10px;">Nova Auditoria</button>
+        </div>
+
+        <form id="form-auditoria">
+            <div class="card grid-header">
+                <div class="form-group">
+                    <label>Loja</label>
+                    <select id="loja" required>
+                        <option value="" disabled selected>Selecione...</option>
+                        <option>02 - Morada do Sol</option>
+                        <option>05 - Visconde</option>
+                        <option>09 - Vinhedo</option>
+                        <option>10 - Conceição</option>
+                        <option>12 - Elias Fausto</option>
+                        <option>13 - Maria José</option>
+                        <option>14 - Paula Leite</option>
+                        <option>15 - Salto</option>
+                        <option>16 - Itu</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Data</label>
+                    <input type="date" id="data-auditoria" required>
+                </div>
+                <div class="form-group full-width">
+                    <label>Operadores do Caixa</label>
+                    <input type="text" id="operadores" placeholder="Nome dos responsáveis" required autocomplete="off">
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="section-title">1. Organização Física</div>
+                <div class="checklist-grid">
+                    <label class="check-item"><input type="checkbox" id="org1"><span>Área do caixa</span></label>
+                    <label class="check-item"><input type="checkbox" id="org2"><span>Documentação</span></label>
+                    <label class="check-item"><input type="checkbox" id="org4"><span>Itens pessoais</span></label>
+                </div>
+                <div style="margin-top: 15px;">
+                    <label>Observações</label>
+                    <textarea id="obs-org" rows="2"></textarea>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="section-title">2. Conferência de Valores</div>
+                <div class="checklist-grid" style="margin-bottom: 15px;">
+                    <label class="check-item"><input type="checkbox" id="val1"><span>Dinheiro físico</span></label>
+                    <label class="check-item"><input type="checkbox" id="val2"><span>Registro cobranças</span></label>
+                </div>
+                
+                <div class="box-destaque">
+                    <label>Houve diferença de caixa?</label>
+                    <div class="radio-group">
+                        <label style="display:inline-flex; align-items:center; text-transform: none;"><input type="radio" name="diferenca" value="Nao" checked onchange="toggleValorDif()" style="margin-right:8px"> Não</label>
+                        <label style="display:inline-flex; align-items:center; text-transform: none;"><input type="radio" name="diferenca" value="Sim" onchange="toggleValorDif()" style="margin-right:8px"> Sim</label>
+                    </div>
+                    
+                    <div id="box-valor-dif" style="display: none; margin-top: 10px;">
+                        <label>Valor da Diferença (R$)</label>
+                        <input type="number" step="0.01" id="valor-dif" placeholder="0,00">
+                    </div>
+                </div>
+
+                <div style="margin-top: 15px;">
+                    <label>Observações de Valores</label>
+                    <textarea id="obs-val" rows="2"></textarea>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="section-title">3. Documentação (Amostragem)</div>
+                <div class="checklist-grid">
+                    <label class="check-item"><input type="checkbox" id="doc1"><span>Fichas / Vales</span></label>
+                    <label class="check-item"><input type="checkbox" id="doc2"><span>NFs em carteira</span></label>
+                    <label class="check-item"><input type="checkbox" id="doc3"><span>NFs FT</span></label>
+                    <label class="check-item"><input type="checkbox" id="doc4"><span>Novos Cadastros</span></label>
+                </div>
+                <div style="margin-top: 15px;">
+                    <label>Irregularidades</label>
+                    <textarea id="obs-doc" rows="2" placeholder="NFs ou Vales específicos..."></textarea>
+                </div>
+            </div>
+
+            <div class="card" style="border-top: 4px solid var(--cor-texto);">
+                <div class="section-title">4. Conclusão do Auditor</div>
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label>Classificação Geral da Loja</label>
+                    <select id="classificacao" required style="font-weight: bold; border: 2px solid #E2E8F0; background-color: #fff;">
+                        <option value="" disabled selected>Selecione...</option>
+                        <option value="Dentro do padrão">🟢 Dentro do padrão</option>
+                        <option value="Pequenos ajustes necessários">🟡 Pequenos ajustes necessários</option>
+                        <option value="Necessita atenção">🟠 Necessita atenção</option>
+                        <option value="Crítico">🔴 Crítico</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Orientações passadas à Loja</label>
+                    <textarea id="orientacoes" rows="3"></textarea>
+                </div>
+
+                <div class="form-group" style="margin-top:15px">
+                    <label>Prazo para ajustes</label>
+                    <input type="date" id="prazo-ajustes">
+                </div>
+            </div>
+
+            <button type="submit" id="btn-enviar" class="btn-main">GRAVAR AUDITORIA</button>
+        </form>
+
+        <div class="footer" style="padding: 40px 0; color: #A0AEC0; font-size: 12px; text-align: center;">
+            © <span id="ano-atual"></span> Tamandaré Tintas • Sistema Interno de Controle
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('ano-atual').textContent = new Date().getFullYear();
+        document.getElementById('data-auditoria').valueAsDate = new Date(); 
+
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyez-pI3aUUr7QuxdbE4kDacsoAw6xR4ijFJclaYbIDUVPFA0VtaD633kAWqeQYlIKK/exec";
+
+        function toggleValorDif() {
+            const difSim = document.querySelector('input[name="diferenca"][value="Sim"]').checked;
+            document.getElementById('box-valor-dif').style.display = difSim ? 'block' : 'none';
+        }
+
+        function mostrarErro(msg) {
+            const box = document.getElementById('msg-erro');
+            box.innerText = msg;
+            box.style.display = 'block';
+            window.scrollTo(0,0);
+            setTimeout(() => box.style.display = 'none', 6000);
+        }
+
+        function resetForm() {
+            document.getElementById('form-auditoria').reset();
+            document.getElementById('form-auditoria').style.display = 'block';
+            document.getElementById('msg-sucesso').style.display = 'none';
+            document.getElementById('data-auditoria').valueAsDate = new Date();
+            toggleValorDif();
+        }
+
+        document.getElementById('form-auditoria').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('btn-enviar');
+            
+            const totalMarcados = document.querySelectorAll('input[type="checkbox"]:checked').length;
+            if (totalMarcados === 0) {
+                mostrarErro("⚠️ Checklist em branco: Você precisa marcar as opções no formulário.");
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerText = "ENVIANDO...";
+
+            const payload = {
+                loja: document.getElementById('loja').value,
+                dataAuditoria: document.getElementById('data-auditoria').value,
+                operadores: document.getElementById('operadores').value,
+                orgFisica: [
+                    document.getElementById('org1').checked ? 'Área (OK)' : 'Área (X)',
+                    document.getElementById('org2').checked ? 'Docs (OK)' : 'Docs (X)',
+                    document.getElementById('org4').checked ? 'Pessoais (OK)' : 'Pessoais (X)'
+                ].join(' | '),
+                obsOrg: document.getElementById('obs-org').value,
+                valoresConf: [
+                    document.getElementById('val1').checked ? 'Dinheiro (OK)' : 'Dinheiro (X)',
+                    document.getElementById('val2').checked ? 'Cobranças (OK)' : 'Cobranças (X)'
+                ].join(' | '),
+                teveDiferenca: document.querySelector('input[name="diferenca"]:checked').value,
+                valorDiferenca: document.getElementById('valor-dif').value || "0",
+                obsValores: document.getElementById('obs-val').value,
+                documentacao: [
+                    document.getElementById('doc1').checked ? 'Fichas (OK)' : 'Fichas (X)',
+                    document.getElementById('doc2').checked ? 'Carteira (OK)' : 'Carteira (X)',
+                    document.getElementById('doc3').checked ? 'FT (OK)' : 'FT (X)',
+                    document.getElementById('doc4').checked ? 'Cadastros (OK)' : 'Cadastros (X)'
+                ].join(' | '),
+                obsDoc: document.getElementById('obs-doc').value,
+                classificacao: document.getElementById('classificacao').value,
+                orientacoes: document.getElementById('orientacoes').value,
+                prazoAjuste: document.getElementById('prazo-ajustes').value
+            };
+
+            try {
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+                if(response.ok) {
+                    document.getElementById('form-auditoria').style.display = 'none';
+                    document.getElementById('msg-sucesso').style.display = 'block';
+                    window.scrollTo(0,0);
+                } else {
+                    mostrarErro("⚠️ Falha ao salvar no servidor.");
+                }
+            } catch(error) {
+                mostrarErro("⚠️ Erro de conexão.");
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "GRAVAR AUDITORIA";
+            }
+        });
+    </script>
+</body>
+</html>

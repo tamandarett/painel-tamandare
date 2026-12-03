@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Lacre - Tamandaré Tintas</title>
+    <link rel="shortcut icon" type="image/png" href="../favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #F4F7F6;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            padding: 20px 35px;
+            width: 95%;
+            max-width: 800px;
+            text-align: center;
+        }
+        .logo-container img { max-width: 120px; margin-bottom: 5px; }
+        h1 { font-size: 18px; margin: 0 0 15px 0; color: #4A5568; font-weight: 700; }
+        .alerta-box {
+            padding: 10px 14px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-weight: 600;
+            font-size: 13px;
+            display: none;
+            text-align: center;
+            transition: all 0.2s ease-in-out;
+        }
+        .alerta-erro {
+            background: #FFF5F5; color: #C53030; border: 1px solid #FED7D7;
+        }
+        .alerta-sucesso {
+            background: #F0FFF4; color: #276749; border: 1px solid #C6F6D5;
+        }
+        .alerta-aviso {
+            background: #FFFAF0; color: #DD6B20; border: 1px solid #FEEBC8;
+        }
+        .badge-pendente {
+            display: inline-block;
+            background: #FEFCBF;
+            color: #744210;
+            font-size: 9px;
+            padding: 1px 4px;
+            border-radius: 3px;
+            margin-left: 4px;
+            font-weight: bold;
+        }
+        .form-row { display: flex; gap: 25px; text-align: left; margin-bottom: 5px; }
+        .column { flex: 1; }
+        label { font-weight: 600; font-size: 11px; margin-bottom: 4px; color: #718096; display: block; }
+        input, select {
+            width: 100%; padding: 8px 10px; border: 1px solid #E2E8F0; border-radius: 6px;
+            font-size: 14px; margin-bottom: 10px;
+        }
+        select.loja-fixada {
+            background-color: #1e3a5f !important; color: white !important; font-weight: 600;
+        }
+        .header-loja { display: flex; justify-content: space-between; align-items: center; }
+        .btn-trocar { color: #D32F2F; font-size: 10px; font-weight: 700; cursor: pointer; display: none; }
+        button[type="submit"] {
+            width: 40%; padding: 12px; font-weight: 700; background: #D32F2F; color: white;
+            border: none; border-radius: 8px; cursor: pointer; margin-top: 5px;
+        }
+        button:hover { background: #B71C1C; }
+        .historico-caixa {
+            margin-top: 15px;
+            background: #f8fafc;
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            padding: 8px;
+            height: auto;
+        }
+        .historico-titulo {
+            font-weight: 700;
+            font-size: 9px;
+            color: #A0AEC0;
+            text-align: left;
+            margin-bottom: 5px;
+        }
+        .registro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            font-size: 11px;
+            padding: 6px 8px;
+            border-bottom: 1px solid #edf2f7;
+            text-align: left;
+            align-items: center;
+        }
+        .registro-grid:last-child { border-bottom: none; }
+        #btnOpenSolicitacao {
+            position: fixed; bottom: 15px; left: 15px; background: #2d3748; color: white;
+            border: none; padding: 10px 15px; border-radius: 6px; cursor: pointer;
+            font-size: 13px; font-weight: 600;
+        }
+        .modal-overlay {
+            display: none; position: fixed; top:0; left:0; width:100%; height:100%;
+            background: rgba(0,0,0,0.6); z-index: 1000; backdrop-filter: blur(2px);
+        }
+        .modal-content {
+            background: #fff; padding: 25px; border-radius: 12px; width: 90%; max-width: 400px;
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            text-align: left;
+        }
+        .close-modal { float: right; font-size: 24px; cursor: pointer; color: #A0AEC0; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="logo-container"><img src="../logo-tamandare.png" alt="Logo"></div>
+    <h1>Registro de Lacre</h1>
+    <div id="mensagem-erro" class="alerta-box"></div>
+    <form id="lacreForm" autocomplete="off">
+        <div class="form-row">
+            <div class="column">
+                <label>NÚMERO DO LACRE:</label>
+                <input type="text" id="lacre" required autocomplete="off" inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                <label>CONFIRMAR LACRE:</label>
+                <input type="text" id="confirmar-lacre" required autocomplete="off" inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+            </div>
+            <div class="column">
+                <div class="header-loja">
+                    <label>LOJA:</label>
+                    <span id="trocarLoja" class="btn-trocar">TROCAR LOJA</span>
+                </div>
+                <select id="loja" required>
+                    <option value="" disabled selected>Selecione...</option>
+                    <option value="02 - Morada">02 - Morada</option>
+                    <option value="05 - Visconde">05 - Visconde</option>
+                    <option value="09 - Vinhedo">09 - Vinhedo</option>
+                    <option value="10 - Conceição">10 - Conceição</option>
+                    <option value="12 - Elias Fausto">12 - Elias Fausto</option>
+                    <option value="13 - Maria José">13 - Maria José</option>
+                    <option value="14 - Paula Leite">14 - Paula Leite</option>
+                    <option value="15 - Salto">15 - Salto</option>
+                    <option value="16 - Itu">16 - Itu</option>
+                </select>
+                <label>OPERADOR:</label>
+                <input type="text" id="operador" required oninput="this.value = this.value.toUpperCase()">
+            </div>
+        </div>
+        <button type="submit">REGISTRAR LACRE</button>
+    </form>
+    <div class="historico-caixa">
+        <div class="historico-titulo">ÚLTIMOS 3 REGISTROS</div>
+        <div id="listaHistorico">
+            <div style="color:#A0AEC0; font-style:italic; font-size:11px; padding:5px;">Nenhum registro ainda</div>
+        </div>
+    </div>
+</div>
+
+<button id="btnOpenSolicitacao" type="button">📦 Solicitar Lacres</button>
+<div id="modalSolicitacao" class="modal-overlay">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <h2>Solicitar Reposição</h2>
+        <form id="formSolicitacao">
+            <label>LOJA:</label>
+            <select id="solicitacaoLoja" required>
+                <option value="" disabled selected>Escolha...</option>
+                <option value="02 - Morada">02 - Morada</option>
+                <option value="05 - Visconde">05 - Visconde</option>
+                <option value="09 - Vinhedo">09 - Vinhedo</option>
+                <option value="10 - Conceição">10 - Conceição</option>
+                <option value="12 - Elias Fausto">12 - Elias Fausto</option>
+                <option value="13 - Maria José">13 - Maria José</option>
+                <option value="14 - Paula Leite">14 - Paula Leite</option>
+                <option value="15 - Salto">15 - Salto</option>
+                <option value="16 - Itu">16 - Itu</option>
+            </select>
+            <label>QUEM ESTÁ PEDINDO?</label>
+            <input type="text" id="solicitacaoNome" required oninput="this.value = this.value.toUpperCase()">
+            <label>OBSERVAÇÃO / QTD:</label>
+            <textarea id="solicitacaoObs" style="width: 100%; height: 60px; resize: none; margin-bottom: 15px;"></textarea>
+            <button type="submit" id="btnEnviarSolicitacao" style="width: 100%;">ENVIAR PEDIDO</button>
+        </form>
+        <div id="msgRetorno" style="margin-top:10px; font-size:12px; font-weight:bold; text-align:center;"></div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+<script src="solicitacao.js"></script>
+<script>
+    // Detecta se a URL foi chamada pelo novo painel
+    if (window.location.search.includes('modo=painel')) {
+        // Seletor genérico: ajuste conforme a classe ou ID do header de cada projeto
+        const cabecalho = document.querySelector('header') || document.querySelector('.header') || document.querySelector('.top-bar');
+        
+        if (cabecalho) {
+            cabecalho.style.display = 'none';
+        }
+
+        // Aplica o mesmo fundo do painel principal e zera margens externas
+        document.body.style.backgroundColor = '#f8fafc'; 
+        document.body.style.margin = '0';
+        
+        // Mantém um pequeno padding para o formulário não grudar na borda do iframe
+        document.body.style.padding = '20px';
+    }
+</script>
+</body>
+</html>

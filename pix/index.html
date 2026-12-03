@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de link PIX - Tamandaré Tintas</title>
+
+    <link rel="shortcut icon" type="image/png" href="../favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --cor-primaria: #D32F2F; 
+            --cor-secundaria: #B71C1C;
+            --cor-foco: #3182CE;
+            --cor-texto: #2D3748;
+            --fundo: #F4F7F6;
+            --border-color: #E2E8F0;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--fundo);
+            color: var(--cor-texto);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+        
+        .container {
+            background-color: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            padding: 30px;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .logo { max-width: 160px; margin-bottom: 20px; }
+        h1 { font-size: 18px; font-weight: 700; margin: 0 0 20px 0; }
+        
+        .flex-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+
+        .label-input {
+            text-align: left;
+            font-size: 13px;
+            font-weight: 600;
+            color: #4A5568;
+        }
+
+        /* Estilização do Seletor PF/PJ */
+        .seletor-tipo {
+            display: flex;
+            gap: 8px;
+        }
+
+        .seletor-tipo label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #718096;
+            cursor: pointer;
+            padding: 4px 8px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            transition: all 0.2s;
+            background: #F8FAFC;
+        }
+
+        .seletor-tipo input { display: none; }
+
+        .seletor-tipo input:checked + label {
+            background-color: var(--cor-foco);
+            color: white;
+            border-color: var(--cor-foco);
+        }
+
+        textarea {
+            width: 100%;
+            height: 72px;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 15px;
+            resize: none;
+            background-color: #FFFFFF;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 20px;
+            box-sizing: border-box;
+        }
+        
+        .button-row {
+            display: flex;
+            gap: 12px;
+            width: 100%;
+            margin-bottom: 12px;
+        }
+
+        button {
+            font-family: 'Inter', sans-serif;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .botao-colar { flex: 1; background-color: #EDF2F7; color: #4A5568; border: 1px solid var(--border-color); }
+        .botao-gerar { flex: 2; background-color: var(--cor-primaria); color: white; box-shadow: 0 4px 6px rgba(211, 47, 47, 0.2); }
+        
+        .botao-copiar { 
+            background-color: var(--cor-texto); 
+            color: white; 
+            width: 100%; 
+            display: none; 
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
+            margin-top: 5px;
+        }
+
+        #resultado {
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #F8FAFC;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            text-align: left;
+            white-space: pre-line;
+            word-break: break-all;
+            font-size: 14px;
+            color: #4A5568;
+            display: none;
+        }
+
+        #errorMessage {
+            color: #C53030;
+            background-color: #FFF5F5;
+            border: 1px solid #FED7D7;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: none;
+            font-weight: 600;
+            font-size: 13px;
+            text-align: left;
+        }
+        
+        footer { margin-top: auto; padding: 20px; color: #A0AEC0; font-size: 12px; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="../logo-tamandare.png" alt="Tamandaré Tintas" class="logo" onerror="this.style.display='none'">
+        <h1>Gerador de Link PIX</h1>
+        
+        <div id="errorMessage"></div>
+        
+        <label class="label-input" style="display:block; margin-bottom:5px;">Código PIX:</label>
+        <textarea id="codigoPix" placeholder="Cole o código PIX aqui..."></textarea>
+
+        <div class="flex-label">
+            <label class="label-input">Pagador:</label>
+            <div class="seletor-tipo">
+                <input type="radio" id="pf" name="tipo" value="PF" checked>
+                <label for="pf">PF</label>
+                <input type="radio" id="pj" name="tipo" value="PJ">
+                <label for="pj">PJ</label>
+            </div>
+        </div>
+        <input type="text" id="nomePagador" placeholder="Opcional">
+
+        <div class="button-row">
+            <button class="botao-colar" onclick="colarCodigoPix(this)">Colar</button>
+            <button class="botao-gerar" onclick="gerarLink()">Gerar Link</button>
+        </div>
+
+        <button id="botaoCopiar" class="botao-copiar" onclick="copiarMensagem()">Copiar Mensagem</button>
+        
+        <div id="resultado">
+            <div id="mensagemCliente"></div>
+        </div>
+    </div>
+    
+    <footer>© 2026 Tamandaré Tintas.</footer>
+
+<script>
+    function showErrorMessage(message) {
+        const div = document.getElementById('errorMessage');
+        div.textContent = message;
+        div.style.display = 'block';
+        setTimeout(() => { div.style.display = 'none'; }, 5000);
+    }
+
+    async function colarCodigoPix(btn) {
+        try {
+            const text = await navigator.clipboard.readText();
+            if (!text.trim().startsWith("000201")) {
+                showErrorMessage("O conteúdo copiado não é um código PIX válido!");
+                return;
+            }
+            document.getElementById('codigoPix').value = text.trim();
+            btn.textContent = "Colado!";
+            setTimeout(() => { btn.textContent = "Colar"; }, 2000);
+        } catch (err) {
+            showErrorMessage("Erro ao acessar área de transferência.");
+        }
+    }
+
+    function gerarLink() {
+        const codigoInput = document.getElementById('codigoPix');
+        const pagadorInput = document.getElementById('nomePagador');
+        const tipoPF = document.getElementById('pf').checked;
+        
+        let valorCodigo = codigoInput.value.replace(/[\r\n]+/g, '').trim();
+        let nome = pagadorInput.value.trim().toUpperCase();
+        
+        document.getElementById('resultado').style.display = 'none';
+        document.getElementById('botaoCopiar').style.display = 'none';
+
+        if (!valorCodigo) {
+            showErrorMessage("Cole o código PIX antes de gerar o link!");
+            return;
+        }
+
+        if (!valorCodigo.startsWith("000201") || !valorCodigo.includes("qrpix.bradesco.com.br")) {
+            showErrorMessage("Código PIX inválido ou não autorizado.");
+            return;
+        }
+
+        const urlCompleta = `https://tamandarett.github.io/pix-pagina/?codigo=${encodeURIComponent(valorCodigo)}`;
+        
+        // Lógica de saudação ajustada: vírgula no lugar da exclamação
+        let saudacao = "Olá,";
+        if (nome !== "") {
+            if (tipoPF) {
+                saudacao = `Olá Srº(ª) *${nome}*,`;
+            } else {
+                saudacao = `Olá, *${nome}*,`;
+            }
+        }
+
+        const mensagem = `${saudacao}
+
+Segue o link para pagamento via PIX à Tamandaré Tintas.
+
+Ao acessar, você poderá copiar a chave PIX ou escanear o QR Code para pagamento.
+A chave possui validade de 12 horas, portanto recomendamos que o pagamento seja realizado dentro desse prazo.
+
+Em caso de dúvidas, fico à disposição.
+Obrigado(a)!
+
+${urlCompleta}`;
+        
+        document.getElementById('mensagemCliente').innerText = mensagem;
+        document.getElementById('resultado').style.display = 'block';
+        document.getElementById('botaoCopiar').style.display = 'block';
+        
+        codigoInput.value = '';
+        pagadorInput.value = '';
+    }
+
+    function copiarMensagem() {
+        const mensagem = document.getElementById("mensagemCliente").innerText;
+        navigator.clipboard.writeText(mensagem).then(() => {
+            const btn = document.getElementById('botaoCopiar');
+            btn.textContent = "Mensagem Copiada!";
+            btn.style.backgroundColor = "#2F855A";
+            setTimeout(() => { 
+                btn.textContent = "Copiar Mensagem"; 
+                btn.style.backgroundColor = ""; 
+            }, 2000);
+        });
+    }
+</script>
+</body>
+</html>
