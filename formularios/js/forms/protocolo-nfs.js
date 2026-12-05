@@ -328,7 +328,19 @@ initFormPage({
       if (badVal) valid = false;
     });
 
-    if (filledCount === 0) {
+    const countFilledSubRows = (tbody, enabled) => {
+      if (!enabled) return 0;
+      return Array.from(tbody.querySelectorAll('tr')).filter((tr) => {
+        const nf = tr.querySelector('.sub-nf').value.trim();
+        const desc = tr.querySelector('.sub-desc').value.trim();
+        const val = tr.querySelector('.sub-val').value.trim();
+        return nf || desc || val;
+      }).length;
+    };
+    const lancadasFilled = countFilledSubRows(elLancadasTbody, toggleLancadas.checked);
+    const boletosFilled = countFilledSubRows(elBoletosTbody, toggleBoletos.checked);
+
+    if (filledCount === 0 && lancadasFilled === 0 && boletosFilled === 0) {
       const firstTr = nfRows[0];
       if (firstTr) {
         firstTr.querySelector('.nf-num').classList.add('is-invalid');
