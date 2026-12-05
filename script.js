@@ -160,6 +160,22 @@ function filterTreinamentosAndDisplayFirstMatch() {
 }
 
 // ==========================================
+// SEGURANCA: ESCAPAR HTML (ANTI-XSS)
+// A base do Tira-Duvidas vem de fora (Google Apps Script) e eh inserida
+// com innerHTML. Sem escapar, qualquer tag no texto vira codigo no
+// navegador de quem pesquisa. escaparHtml() neutraliza isso.
+// ==========================================
+function escaparHtml(texto) {
+    return String(texto ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function urlManualSegura(url) {
+    const u = String(url || '').trim();
+    if (!/^https?:\/\//i.test(u)) return null;
+    return u;
+}
+
+// ==========================================
 // TIRA-DÚVIDAS (MOTOR DE BUSCA)
 // ==========================================
 let baseConhecimento = [];
@@ -201,18 +217,19 @@ function buscar() {
     
     if (top.length > 0) {
         let html = top.map((item, i) => {
-            let btnMan = item.manual_url ? `<a href="${item.manual_url}" target="_blank" class="btn-primary" style="margin-top:10px; font-size:12px; padding: 10px 16px; display:inline-block;">📘 Abrir Manual</a>` : "";
+            let urlManual = urlManualSegura(item.manual_url);
+            let btnMan = urlManual ? `<a href="${escaparHtml(urlManual)}" target="_blank" rel="noopener" class="btn-primary" style="margin-top:10px; font-size:12px; padding: 10px 16px; display:inline-block;">📘 Abrir Manual</a>` : "";
             let passos = Array.isArray(item.passos) ? item.passos : (item.passos ? item.passos.split('\n') : []);
             
             return `
                 <div class="card-resultado" style="margin-bottom: 15px;">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                        <h3 style="margin:0; font-size:15px;">${item.titulo}</h3>
-                        <span class="area-tag">${item.area}</span>
+                        <h3 style="margin:0; font-size:15px;">${escaparHtml(item.titulo)}</h3>
+                        <span class="area-tag">${escaparHtml(item.area)}</span>
                     </div>
                     <div>
-                        <p style="font-size:13px; margin-bottom:10px;"><strong>Resumo:</strong> ${item.resumo}</p>
-                        ${passos.length > 0 ? `<h4 style="font-size:12px; color:var(--text-muted); margin-bottom:5px; text-transform:uppercase;">Passos:</h4><ul style="font-size:13px; padding-left:20px; margin-bottom:10px;">${passos.map(p => `<li>${p}</li>`).join("")}</ul>` : ""}
+                        <p style="font-size:13px; margin-bottom:10px;"><strong>Resumo:</strong> ${escaparHtml(item.resumo)}</p>
+                        ${passos.length > 0 ? `<h4 style="font-size:12px; color:var(--text-muted); margin-bottom:5px; text-transform:uppercase;">Passos:</h4><ul style="font-size:13px; padding-left:20px; margin-bottom:10px;">${passos.map(p => `<li>${escaparHtml(p)}</li>`).join("")}</ul>` : ""}
                         ${btnMan}
                     </div>
                 </div>`;
