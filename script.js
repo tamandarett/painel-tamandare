@@ -389,3 +389,31 @@ document.addEventListener('DOMContentLoaded', () => {
     const selLoja = document.getElementById('loja-select');
     if (selLoja) { selLoja.selectedIndex = 1; updateLojaDetails(); }
 });
+// ==========================================
+// FORMULÁRIOS: AVISO NA PRIMEIRA VEZ
+// No primeiro clique em Formulários mostra o aviso e não abre o link.
+// A partir do segundo clique abre normalmente. O aviso é por
+// navegador/computador (localStorage), então cada caixa vê uma vez.
+// ==========================================
+const FORMULARIOS_AVISO_KEY = 'tt_formularios_aviso_visto';
+let formulariosAvisoExibido = false;
+try { formulariosAvisoExibido = localStorage.getItem(FORMULARIOS_AVISO_KEY) === '1'; } catch (e) {}
+
+function abrirFormularios(event) {
+    if (!formulariosAvisoExibido) {
+        event.preventDefault();
+        formulariosAvisoExibido = true;
+        try { localStorage.setItem(FORMULARIOS_AVISO_KEY, '1'); } catch (e) {}
+        document.getElementById('modal-formularios').style.display = 'flex';
+        return false;
+    }
+    return true;
+}
+
+function fecharAvisoFormularios() {
+    document.getElementById('modal-formularios').style.display = 'none';
+}
+
+document.getElementById('modal-formularios').addEventListener('click', function (e) {
+    if (e.target === this) fecharAvisoFormularios();
+});

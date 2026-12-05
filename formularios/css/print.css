@@ -1,0 +1,485 @@
+/* ==========================================================================
+   Estilos do Documento Oficial e Impressão (@media print)
+   ========================================================================== */
+
+.doc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #D32F2F;
+  margin-bottom: 14px;
+}
+
+.doc-header-logo img {
+  height: 36px;
+  width: auto;
+  display: block;
+}
+
+.doc-header-center {
+  flex: 1;
+  text-align: center;
+}
+
+.doc-header-title {
+  margin: 0;
+  font-size: 15pt;
+  font-weight: 700;
+  color: #1A202C;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.doc-header-store {
+  margin: 2px 0 0;
+  font-size: 9.5pt;
+  font-weight: 600;
+  color: #4A5568;
+}
+
+.doc-header-meta {
+  text-align: right;
+  font-size: 9pt;
+  color: #2D3748;
+  min-width: 95px;
+}
+
+.doc-header-meta strong {
+  display: block;
+  font-size: 8pt;
+  color: #718096;
+  text-transform: uppercase;
+}
+
+/* Blocos de Ficha (ex: PIX) */
+.doc-grid {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 12px;
+}
+
+.doc-grid th,
+.doc-grid td {
+  border: 1px solid #CBD5E0;
+  padding: 7px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.doc-grid th {
+  background-color: #F8FAFC;
+  font-size: 8pt;
+  font-weight: 700;
+  color: #4A5568;
+  text-transform: uppercase;
+}
+
+.doc-grid td {
+  font-size: 10.5pt;
+  font-weight: 500;
+  color: #1A202C;
+  text-transform: uppercase;
+}
+
+.doc-value-highlight {
+  font-size: 12pt !important;
+  font-weight: 700 !important;
+  color: #1A202C;
+}
+
+.doc-pix-highlight {
+  font-size: 12.5pt !important;
+  font-weight: 700 !important;
+  color: #1A202C !important;
+  background-color: #FFF5F5 !important;
+  border: 2px solid #D32F2F !important;
+  letter-spacing: 0.02em;
+}
+
+/* Tabelas de Documentos (NFs, Viagem, Uso Loja) */
+.doc-section-title {
+  margin: 14px 0 6px;
+  font-size: 9.5pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #1A202C;
+  border-left: 3px solid #D32F2F;
+  padding-left: 8px;
+}
+
+.doc-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 12px;
+  font-size: 9pt;
+}
+
+.doc-table th,
+.doc-table td {
+  border: 1px solid #A0AEC0;
+  padding: 5px 7px;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.doc-table thead th {
+  background-color: #F1F5F9;
+  font-weight: 700;
+  color: #1A202C;
+  font-size: 8pt;
+  text-transform: uppercase;
+}
+
+.doc-table tfoot td {
+  background-color: #F8FAFC;
+  font-weight: 700;
+}
+
+.doc-table tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.text-center { text-align: center !important; }
+.text-right { text-align: right !important; }
+
+/* Rodapé de conferência manual (Protocolo NFs) */
+.doc-manual-footer {
+  margin-top: 16px;
+  border: 1px solid #A0AEC0;
+  padding: 10px 12px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 20px;
+  font-size: 9pt;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.doc-manual-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.doc-blank-date {
+  display: inline-block;
+  border-bottom: 1px solid #2D3748;
+  width: 110px;
+  height: 14px;
+}
+
+.doc-checkbox-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: 10px;
+}
+
+.doc-box-square {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  border: 1.5px solid #2D3748;
+}
+
+/* Recibos de Diarista (múltiplos por página para recortar) */
+.faxina-sheet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.faxina-receipt {
+  border: 1.5px solid #2D3748;
+  padding: 5px 8px;
+  margin-bottom: 5px;
+  position: relative;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.faxina-receipt + .faxina-receipt {
+  border-top: 1.5px solid #2D3748;
+}
+
+.faxina-cut-line {
+  border-top: 1px dashed #A0AEC0;
+  margin: 0 0 5px;
+  height: 0;
+}
+
+.faxina-receipt-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1.5px solid #D32F2F;
+  padding-bottom: 3px;
+  margin-bottom: 4px;
+}
+
+.faxina-receipt-head img {
+  height: 18px;
+}
+
+.faxina-receipt-title {
+  font-size: 9.5pt;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.faxina-grid {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 8pt;
+}
+
+.faxina-grid td {
+  border: 1px solid #CBD5E0;
+  padding: 3px 6px;
+}
+
+.faxina-lbl {
+  font-weight: 700;
+  background-color: #F8FAFC;
+  color: #4A5568;
+  width: 17%;
+  font-size: 7.5pt;
+}
+
+.faxina-val {
+  min-height: 16px;
+  color: #1A202C;
+  text-transform: uppercase;
+}
+
+.faxina-sign-box {
+  height: 18px;
+  vertical-align: bottom !important;
+}
+
+/* Assinatura simples (Uso Loja / Viagem) */
+.doc-signature-row {
+  margin-top: 22px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 32px;
+  break-inside: avoid;
+}
+
+.doc-signature-block {
+  width: 240px;
+  text-align: center;
+  font-size: 8.5pt;
+  color: #4A5568;
+}
+
+.doc-signature-line {
+  border-top: 1px solid #2D3748;
+  padding-top: 4px;
+  margin-top: 28px;
+}
+
+/* Carimbo discreto obrigatório no rodapé de todo formulário */
+.doc-stamp-footer {
+  margin-top: auto;
+  padding-top: 12px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.doc-stamp {
+  font-size: 7.5pt;
+  color: #718096;
+  letter-spacing: 0.02em;
+}
+
+/* Destaque de Origem / Destino (Relação de Transferência Interna) */
+.doc-transfer-route {
+  margin-bottom: 14px;
+}
+
+.doc-transfer-origin {
+  font-size: 8.5pt;
+  color: #4A5568;
+  margin-bottom: 6px;
+}
+
+.doc-transfer-dest-box {
+  border: 2.5px solid #D32F2F;
+  background-color: #FFF5F5;
+  padding: 12px 16px;
+  text-align: center;
+  border-radius: 6px;
+}
+
+.doc-transfer-dest-label {
+  display: block;
+  font-size: 8.5pt;
+  font-weight: 700;
+  color: #B71C1C;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.doc-transfer-dest-name {
+  display: block;
+  font-size: 26pt;
+  font-weight: 800;
+  color: #1A202C;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.15;
+}
+
+.doc-transfer-receipt {
+  margin-top: 18px;
+  border: 1px solid #A0AEC0;
+  padding: 10px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font-size: 9pt;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.doc-blank-name {
+  display: inline-block;
+  border-bottom: 1px solid #2D3748;
+  width: 230px;
+  height: 14px;
+}
+
+/* Modo 2 cópias na mesma página */
+.doc-two-copies {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.doc-copy-item {
+  display: flex;
+  flex-direction: column;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.doc-cut-divider {
+  border-top: 1.5px dashed #94A3B8;
+  margin: 10px 0;
+  height: 0;
+}
+
+.doc-two-copies .doc-header {
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+}
+
+.doc-two-copies .doc-header-logo img {
+  height: 26px;
+}
+
+.doc-two-copies .doc-header-title {
+  font-size: 12pt;
+}
+
+.doc-two-copies .doc-grid {
+  margin-bottom: 6px;
+}
+
+.doc-two-copies .doc-grid th,
+.doc-two-copies .doc-grid td {
+  padding: 4px 8px;
+}
+
+.doc-two-copies .doc-grid td {
+  font-size: 9.5pt;
+}
+
+.doc-two-copies .doc-value-highlight,
+.doc-two-copies .doc-pix-highlight {
+  font-size: 10.5pt !important;
+}
+
+.doc-two-copies .doc-table {
+  margin-bottom: 6px;
+  font-size: 8.5pt;
+}
+
+.doc-two-copies .doc-table th,
+.doc-two-copies .doc-table td {
+  padding: 4px 6px;
+}
+
+.doc-two-copies .doc-signature-row {
+  margin-top: 10px;
+}
+
+.doc-two-copies .doc-signature-line {
+  margin-top: 18px;
+}
+
+.doc-two-copies .doc-stamp-footer {
+  padding-top: 4px;
+}
+
+/* ==========================================================================
+   Regras de Impressão
+   ========================================================================== */
+@page {
+  size: A4 portrait;
+  margin: 10mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #FFFFFF !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: auto !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print,
+  .app-header,
+  .form-topbar,
+  .panel,
+  .optional-section-bar,
+  .actions-bar,
+  .preview-toolbar,
+  .app-footer,
+  .modal-backdrop,
+  .toast-container {
+    display: none !important;
+  }
+
+  .main-container,
+  .preview-wrapper,
+  .preview-wrapper.hidden,
+  .preview-sheet-container {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+    background: transparent !important;
+    display: block !important;
+    overflow: visible !important;
+  }
+
+  .print-sheet {
+    width: 100% !important;
+    min-height: 268mm !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}

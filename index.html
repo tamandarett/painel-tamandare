@@ -63,6 +63,7 @@
                         <li><a href="lacres/" target="_blank"><div class="link-icon"><i class="fa-solid fa-stamp"></i></div><div class="link-text-wrapper"><span class="link-title">Registro de Lacres</span></div></a></li>
                         <li><a href="https://drive.google.com/drive/folders/1Bb5c4ULT6W4IRfHjOFZsxuY9Czh-lhxM" target="_blank"><div class="link-icon"><i class="fa-solid fa-book"></i></div><div class="link-text-wrapper"><span class="link-title">Docs Diversos</span></div></a></li>
                         <li><a href="caixa/" target="_blank"><div class="link-icon"><i class="fa-solid fa-calculator"></i></div><div class="link-text-wrapper"><span class="link-title">Registro de Caixa</span></div></a></li>
+                        <li><a href="formularios/" target="_blank" id="link-formularios" onclick="return abrirFormularios(event)"><div class="link-icon"><i class="fa-solid fa-clipboard-list"></i></div><div class="link-text-wrapper"><span class="link-title">Formulários</span></div></a></li>
                         </ul>
                 </div>
             </div>
@@ -163,6 +164,22 @@
                     <iframe src="https://calendar.google.com/calendar/embed?src=f1c3916472d8e68fcdfc9d16dfbc294e026659b33b8e6c1fe6d3c9fb46f96d32%40group.calendar.google.com&ctz=America%2FSao_Paulo"></iframe>
                 </div>
             </div>
+        </div>
+    </div>
+
+    <style>
+    .modal-overlay { position: fixed; inset: 0; background: rgba(45, 55, 72, 0.5); display: none; align-items: center; justify-content: center; z-index: 9999; padding: 20px; }
+    .modal-caixa { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 24px; max-width: 420px; width: 100%; box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+    .modal-caixa h3 { font-size: 17px; margin-bottom: 10px; }
+    .modal-caixa h3 i { color: var(--primary-color); margin-right: 10px; }
+    .modal-caixa p { font-size: 14px; color: var(--text-main); line-height: 1.5; margin-bottom: 18px; }
+    .modal-caixa .btn-primary { width: 100%; padding: 10px 15px; text-align: center; }
+    </style>
+    <div class="modal-overlay" id="modal-formularios" role="dialog" aria-modal="true" aria-labelledby="modal-formularios-titulo">
+        <div class="modal-caixa">
+            <h3 id="modal-formularios-titulo"><i class="fa-solid fa-clipboard-list"></i>Formulários</h3>
+            <p>Essa funcionalidade esta em testes, aguarde orientação para usar</p>
+            <button class="btn-primary" onclick="fecharAvisoFormularios()">OK</button>
         </div>
     </div>
     <div class="toast-notificacao"></div>
