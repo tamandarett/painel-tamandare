@@ -152,6 +152,16 @@
             display: none;
         }
 
+        #avisoLinkLongo {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-color);
+            font-size: 12px;
+            color: #718096;
+            white-space: normal;
+            word-break: normal;
+        }
+
         #errorMessage {
             color: #C53030;
             background-color: #FFF5F5;
@@ -191,13 +201,14 @@
 
         <div class="button-row">
             <button class="botao-colar" onclick="colarCodigoPix(this)">Colar</button>
-            <button class="botao-gerar" onclick="gerarLink()">Gerar Link</button>
+            <button id="botaoGerar" class="botao-gerar" onclick="gerarLink()">Gerar Link</button>
         </div>
 
         <button id="botaoCopiar" class="botao-copiar" onclick="copiarMensagem()">Copiar Mensagem</button>
         
         <div id="resultado">
             <div id="mensagemCliente"></div>
+            <div id="avisoLinkLongo" style="display: none;">Link curto indisponível no momento — a mensagem usa o link completo, que funciona normalmente.</div>
         </div>
     </div>
     
@@ -297,7 +308,23 @@ function formatarValorBR(valorStr) {
         }
     }
 
-    function gerarLink() {
+    // Encurtador Pix (repo tamandarett/pix): salva o código no Apps Script e
+    // devolve o link curto. Se o Google estiver fora do ar ou lento, o
+    // Gerador usa o link longo de sempre — a venda nunca trava.
+    const SCRIPT_URL_ENCURTADOR = "https://script.google.com/macros/s/AKfycbyXKVchMCYjFQgLywNHbwa43AZ68ehmxIbC5fN0kCRQmcqnI7ILe-Ho9MEsG7gnFHk/exec";
+
+    async function encurtarLinkPix(valorCodigo, urlLonga) {
+        try {
+            const resposta = await fetch(SCRIPT_URL_ENCURTADOR + "?action=salvar&codigo=" + encodeURIComponent(valorCodigo), { signal: AbortSignal.timeout(8000) });
+            const dados = await resposta.json();
+            if (dados && dados.ok && dados.url) return { link: dados.url, curto: true };
+        } catch (e) {
+            // Google fora do ar, lento ou sem resposta: cai para o link longo.
+        }
+        return { link: urlLonga, curto: false };
+    }
+
+    async function gerarLink() {
         const codigoInput = document.getElementById('codigoPix');
         const pagadorInput = document.getElementById('nomePagador');
         const tipoPF = document.getElementById('pf').checked;
@@ -307,6 +334,7 @@ function formatarValorBR(valorStr) {
         
         document.getElementById('resultado').style.display = 'none';
         document.getElementById('botaoCopiar').style.display = 'none';
+        document.getElementById('avisoLinkLongo').style.display = 'none';
 
         if (!valorCodigo) {
             showErrorMessage("Cole o código PIX antes de gerar o link!");
@@ -335,6 +363,22 @@ function formatarValorBR(valorStr) {
             }
         }
 
+        // Tenta o link curto; se o Google falhar, usa o longo.
+        // Trava o botão durante o salvamento para não gerar o mesmo Pix duas vezes.
+        const botaoGerar = document.getElementById('botaoGerar');
+        botaoGerar.disabled = true;
+        botaoGerar.textContent = "Gerando link curto...";
+        let linkFinal = urlCompleta;
+        let curto = false;
+        try {
+            const encurtado = await encurtarLinkPix(valorCodigo, urlCompleta);
+            linkFinal = encurtado.link;
+            curto = encurtado.curto;
+        } finally {
+            botaoGerar.disabled = false;
+            botaoGerar.textContent = "Gerar Link";
+        }
+
         const mensagem = `${saudacao}
 
 Segue o link para pagamento via PIX à Tamandaré Tintas, no valor de R$ ${valorFormatado}.
@@ -343,9 +387,10 @@ O link é válido por 12 horas.
 
 Obrigado pela preferência!
 
-${urlCompleta}`;
+${linkFinal}`;
         
         document.getElementById('mensagemCliente').innerText = mensagem;
+        document.getElementById('avisoLinkLongo').style.display = curto ? 'none' : 'block';
         document.getElementById('resultado').style.display = 'block';
         document.getElementById('botaoCopiar').style.display = 'block';
         
