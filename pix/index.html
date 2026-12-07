@@ -268,6 +268,22 @@ function validarCodigoPix(codigo) {
   return { ok: true };
 }
 
+// Formata o valor do campo 54 em pt-BR: "47.32" -> "47,32", "2447.00" -> "2.447,00".
+function formatarValorBR(valorStr) {
+  const partes = parseFloat(valorStr).toFixed(2).split('.');
+  partes[0] = partes[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  return partes.join(',');
+}
+
+// Nome da loja a partir do campo 59 normalizado. A validação já garantiu
+// que é uma das duas; o retorno padrão é só defensivo.
+function nomeLojaPorCampo59(nomeBruto) {
+  const norm = (nomeBruto || '').toUpperCase().replace(/\s+/g, '');
+  if (norm.indexOf('TAMANDARETINTAS') === 0) return 'Tamandaré Tintas';
+  if (norm.indexOf('MARQUIVENTURINI') === 0) return 'Marqui & Venturini';
+  return 'Tamandaré Tintas';
+}
+
     function showErrorMessage(message) {
         const div = document.getElementById('errorMessage');
         div.textContent = message;
@@ -313,26 +329,24 @@ function validarCodigoPix(codigo) {
         }
 
         const urlCompleta = `https://tamandarett.github.io/pix-pagina/?codigo=${encodeURIComponent(valorCodigo)}`;
-        
-        // Lógica de saudação ajustada: vírgula no lugar da exclamação
-        let saudacao = "Olá,";
+
+        // Valor (campo 54) e loja (campo 59) extraídos do próprio código.
+        const campos = parseCampos(valorCodigo);
+        const valorFormatado = formatarValorBR(campos['54'].valor);
+        const nomeLoja = nomeLojaPorCampo59(campos['59'].valor);
+
+        let saudacao = "Olá!";
         if (nome !== "") {
-            if (tipoPF) {
-                saudacao = `Olá Srº(ª) *${nome}*,`;
-            } else {
-                saudacao = `Olá, *${nome}*,`;
-            }
+            saudacao = tipoPF ? `Olá Srº(ª) *${nome}*!` : `Olá, *${nome}*!`;
         }
 
         const mensagem = `${saudacao}
 
-Segue o link para pagamento via PIX à Tamandaré Tintas.
+Segue o link para pagamento via PIX à ${nomeLoja}, no valor de R$ ${valorFormatado}.
 
-Ao acessar, você poderá copiar a chave PIX ou escanear o QR Code para pagamento.
-A chave possui validade de 12 horas, portanto recomendamos que o pagamento seja realizado dentro desse prazo.
+O link é válido por 12 horas.
 
-Em caso de dúvidas, fico à disposição.
-Obrigado(a)!
+Obrigado pela preferência!
 
 ${urlCompleta}`;
         
