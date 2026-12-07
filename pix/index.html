@@ -204,6 +204,77 @@
     <footer>© 2026 Tamandaré Tintas.</footer>
 
 <script>
+// ==================== VALIDAÇÃO DO CÓDIGO PIX ====================
+// Mesma lógica no Gerador (painel/pix/index.html) e na página de pagamento
+// (pix-pagina/app.js). Retorna { ok: true } ou { ok: false, motivo } onde
+// motivo é 'invalido' (CRC, campo 26 ou valor) ou 'beneficiario' (só o nome).
+function parseCampos(codigo) {
+  const campos = {};
+  let i = 0;
+  while (i + 4 <= codigo.length) {
+    const id = codigo.substring(i, i + 2);
+    const len = parseInt(codigo.substring(i + 2, i + 4), 10);
+    if (isNaN(len) || len < 0 || i + 4 + len > codigo.length) return null;
+    campos[id] = { valor: codigo.substring(i + 4, i + 4 + len), inicio: i };
+    i += 4 + len;
+  }
+  return campos;
+}
+
+function crc16(str) {
+  let crc = 0xFFFF;
+  for (let i = 0; i < str.length; i++) {
+    crc ^= str.charCodeAt(i) << 8;
+    for (let j = 0; j < 8; j++) crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) : (crc << 1);
+    crc &= 0xFFFF;
+  }
+  return crc.toString(16).toUpperCase().padStart(4, '0');
+}
+
+function validarCodigoPix(codigo) {
+  if (!codigo || typeof codigo !== 'string' || !codigo.startsWith('000201')) {
+    return { ok: false, motivo: 'invalido' };
+  }
+  const campos = parseCampos(codigo);
+  if (!campos || !campos['63']) return { ok: false, motivo: 'invalido' };
+  // O CRC (campo 63) deve ser o último campo, com 4 caracteres hexadecimais.
+  if (campos['63'].inicio + 8 !== codigo.length) return { ok: false, motivo: 'invalido' };
+  if (!/^[0-9A-Fa-f]{4}$/.test(campos['63'].valor)) return { ok: false, motivo: 'invalido' };
+  // 1. CRC16 sobre o payload até "6304" inclusive.
+  const prefixo = codigo.substring(0, campos['63'].inicio + 4);
+  if (crc16(prefixo) !== campos['63'].valor.toUpperCase()) {
+    return { ok: false, motivo: 'invalido' };
+  }
+  // 2. Campo 26: GUI exata + URL Bradesco com UUID no formato /qr/v2/<uuid>.
+  const f26 = campos['26'] ? campos['26'].valor : null;
+  if (!f26) return { ok: false, motivo: 'invalido' };
+  const sub26 = parseCampos(f26);
+  if (!sub26) return { ok: false, motivo: 'invalido' };
+  const gui = sub26['00'] ? sub26['00'].valor : '';
+  const url = sub26['25'] ? sub26['25'].valor : '';
+  if (gui.toLowerCase() !== 'br.gov.bcb.pix') return { ok: false, motivo: 'invalido' };
+  if (!/^qrpix\.bradesco\.com\.br\/qr\/v2\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(url)) {
+    return { ok: false, motivo: 'invalido' };
+  }
+  // 4. Campo 54: valor presente e maior que zero.
+  const valor = campos['54'] ? parseFloat(campos['54'].valor) : NaN;
+  if (isNaN(valor) || valor <= 0) return { ok: false, motivo: 'invalido' };
+  // 3. Campo 59: nome normalizado (maiúsculas, sem espaços) de uma das lojas.
+  const nomeBruto = campos['59'] ? campos['59'].valor : '';
+  const nomeNorm = nomeBruto.toUpperCase().replace(/\s+/g, '');
+  if (nomeNorm.indexOf('TAMANDARETINTAS') !== 0 && nomeNorm.indexOf('MARQUIVENTURINI') !== 0) {
+    return { ok: false, motivo: 'beneficiario' };
+  }
+  return { ok: true };
+}
+
+// Formata o valor do campo 54 em pt-BR: "47.32" -> "47,32", "2447.00" -> "2.447,00".
+function formatarValorBR(valorStr) {
+  const partes = parseFloat(valorStr).toFixed(2).split('.');
+  partes[0] = partes[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  return partes.join(',');
+}
+
     function showErrorMessage(message) {
         const div = document.getElementById('errorMessage');
         div.textContent = message;
@@ -242,14 +313,19 @@
             return;
         }
 
-        if (!valorCodigo.startsWith("000201") || !valorCodigo.includes("qrpix.bradesco.com.br")) {
+        const validacao = validarCodigoPix(valorCodigo);
+        if (!validacao.ok) {
             showErrorMessage("Código PIX inválido ou não autorizado.");
             return;
         }
 
         const urlCompleta = `https://tamandarett.github.io/pix-pagina/?codigo=${encodeURIComponent(valorCodigo)}`;
-        
-        // Lógica de saudação ajustada: vírgula no lugar da exclamação
+
+        // Valor (campo 54) extraído do próprio código.
+        const campos = parseCampos(valorCodigo);
+        const valorFormatado = formatarValorBR(campos['54'].valor);
+
+        // Saudação como hoje: PF "Olá Srº(ª) *NOME*,", PJ "Olá, *NOME*,", sem nome "Olá,".
         let saudacao = "Olá,";
         if (nome !== "") {
             if (tipoPF) {
@@ -261,13 +337,11 @@
 
         const mensagem = `${saudacao}
 
-Segue o link para pagamento via PIX à Tamandaré Tintas.
+Segue o link para pagamento via PIX à Tamandaré Tintas, no valor de R$ ${valorFormatado}.
 
-Ao acessar, você poderá copiar a chave PIX ou escanear o QR Code para pagamento.
-A chave possui validade de 12 horas, portanto recomendamos que o pagamento seja realizado dentro desse prazo.
+O link é válido por 12 horas.
 
-Em caso de dúvidas, fico à disposição.
-Obrigado(a)!
+Obrigado pela preferência!
 
 ${urlCompleta}`;
         
