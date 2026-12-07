@@ -275,15 +275,6 @@ function formatarValorBR(valorStr) {
   return partes.join(',');
 }
 
-// Nome da loja a partir do campo 59 normalizado. A validação já garantiu
-// que é uma das duas; o retorno padrão é só defensivo.
-function nomeLojaPorCampo59(nomeBruto) {
-  const norm = (nomeBruto || '').toUpperCase().replace(/\s+/g, '');
-  if (norm.indexOf('TAMANDARETINTAS') === 0) return 'Tamandaré Tintas';
-  if (norm.indexOf('MARQUIVENTURINI') === 0) return 'Marqui & Venturini';
-  return 'Tamandaré Tintas';
-}
-
     function showErrorMessage(message) {
         const div = document.getElementById('errorMessage');
         div.textContent = message;
@@ -330,19 +321,23 @@ function nomeLojaPorCampo59(nomeBruto) {
 
         const urlCompleta = `https://tamandarett.github.io/pix-pagina/?codigo=${encodeURIComponent(valorCodigo)}`;
 
-        // Valor (campo 54) e loja (campo 59) extraídos do próprio código.
+        // Valor (campo 54) extraído do próprio código.
         const campos = parseCampos(valorCodigo);
         const valorFormatado = formatarValorBR(campos['54'].valor);
-        const nomeLoja = nomeLojaPorCampo59(campos['59'].valor);
 
-        let saudacao = "Olá!";
+        // Saudação como hoje: PF "Olá Srº(ª) *NOME*,", PJ "Olá, *NOME*,", sem nome "Olá,".
+        let saudacao = "Olá,";
         if (nome !== "") {
-            saudacao = tipoPF ? `Olá Srº(ª) *${nome}*!` : `Olá, *${nome}*!`;
+            if (tipoPF) {
+                saudacao = `Olá Srº(ª) *${nome}*,`;
+            } else {
+                saudacao = `Olá, *${nome}*,`;
+            }
         }
 
         const mensagem = `${saudacao}
 
-Segue o link para pagamento via PIX à ${nomeLoja}, no valor de R$ ${valorFormatado}.
+Segue o link para pagamento via PIX à Tamandaré Tintas, no valor de R$ ${valorFormatado}.
 
 O link é válido por 12 horas.
 
