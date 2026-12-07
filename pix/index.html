@@ -128,6 +128,26 @@
 
         .botao-colar { flex: 1; background-color: #EDF2F7; color: #4A5568; border: 1px solid var(--border-color); }
         .botao-gerar { flex: 2; background-color: var(--cor-primaria); color: white; box-shadow: 0 4px 6px rgba(211, 47, 47, 0.2); }
+
+        .botao-gerar .spinner {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border: 2px solid rgba(255,255,255,0.35);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: girar 0.8s linear infinite;
+            vertical-align: -2px;
+            margin-right: 6px;
+        }
+
+        @keyframes girar { to { transform: rotate(360deg); } }
+
+        .botao-gerar .pontos span { animation: pisca 1.2s infinite; }
+        .botao-gerar .pontos span:nth-child(2) { animation-delay: 0.2s; }
+        .botao-gerar .pontos span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes pisca { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
         
         .botao-copiar { 
             background-color: var(--cor-texto); 
@@ -201,7 +221,7 @@
 
         <div class="button-row">
             <button class="botao-colar" onclick="colarCodigoPix(this)">Colar</button>
-            <button id="botaoGerar" class="botao-gerar" onclick="gerarLink()">Gerar Link</button>
+            <button id="botaoGerar" class="botao-gerar" onclick="gerarLink()"><span class="spinner" id="spinnerGerar" style="display: none;"></span><span id="textoGerar">Gerar Link</span></button>
         </div>
 
         <button id="botaoCopiar" class="botao-copiar" onclick="copiarMensagem()">Copiar Mensagem</button>
@@ -366,8 +386,11 @@ function formatarValorBR(valorStr) {
         // Tenta o link curto; se o Google falhar, usa o longo.
         // Trava o botão durante o salvamento para não gerar o mesmo Pix duas vezes.
         const botaoGerar = document.getElementById('botaoGerar');
+        const textoGerar = document.getElementById('textoGerar');
+        const spinnerGerar = document.getElementById('spinnerGerar');
         botaoGerar.disabled = true;
-        botaoGerar.textContent = "Gerando link curto...";
+        spinnerGerar.style.display = 'inline-block';
+        textoGerar.innerHTML = 'Gerando link curto<span class="pontos"><span>.</span><span>.</span><span>.</span></span>';
         let linkFinal = urlCompleta;
         let curto = false;
         try {
@@ -376,7 +399,8 @@ function formatarValorBR(valorStr) {
             curto = encurtado.curto;
         } finally {
             botaoGerar.disabled = false;
-            botaoGerar.textContent = "Gerar Link";
+            spinnerGerar.style.display = 'none';
+            textoGerar.textContent = 'Gerar Link';
         }
 
         const mensagem = `${saudacao}
