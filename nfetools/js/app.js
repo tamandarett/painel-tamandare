@@ -87,6 +87,17 @@
     return "";
   }
 
+  // Pop-up de aviso no padrao visual da ferramenta (nunca alert do navegador).
+  function mostrarAvisoPopup(texto) {
+    document.getElementById("modal-aviso-texto").textContent = texto;
+    document.getElementById("modal-aviso").classList.remove("oculto");
+    document.getElementById("modal-aviso-ok").focus();
+  }
+
+  function fecharAvisoPopup() {
+    document.getElementById("modal-aviso").classList.add("oculto");
+  }
+
   function carregarNota(novaNota) {
     if (novaNota && novaNota.origem === "xml") {
       notaXmlDanfe = novaNota;
@@ -102,6 +113,13 @@
     elResultado.classList.add("oculto");
     elCardUpload.classList.add("oculto");
     mostrarSelecao();
+    if (novaNota.origem === "pdf") {
+      mostrarAvisoPopup(
+        "Dados extraídos do DANFE em PDF. Confira os valores antes de enviar ao cliente " +
+        "(quando disponível, prefira o arquivo XML). O ICMS-ST não é lido do PDF: se a nota " +
+        "tiver itens com ST, use o XML para o espelho sair completo."
+      );
+    }
   }
 
   function alternarModo(modo) {
@@ -361,6 +379,14 @@
         });
     }
   }
+
+  document.getElementById("modal-aviso-ok").addEventListener("click", fecharAvisoPopup);
+  document.getElementById("modal-aviso").addEventListener("click", function (e) {
+    if (e.target === this) fecharAvisoPopup();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") fecharAvisoPopup();
+  });
 
   document.getElementById("btnArquivo").addEventListener("click", function () {
     elInput.click();
