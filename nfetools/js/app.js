@@ -35,6 +35,7 @@
     elStatus.classList.add("oculto");
     elErro.textContent = msg;
     elErro.classList.remove("oculto");
+    elErro.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 
   function limparErro() {
@@ -52,11 +53,50 @@
     elStatus.classList.add("oculto");
   }
 
+  function normalizarNome(nome) {
+    return String(nome || "")
+      .normalize("NFD")
+      .replace(/[̀-ͯ]/g, "")
+      .toUpperCase()
+      .replace(/^[^A-Z]+/, "");
+  }
+
+  // O espelho só faz sentido para nota de venda emitida pela Tamandaré
+  // (razão social Marqui Venturini ou Tamandaré Tintas, vários CNPJs).
+  function validarNotaEspelho(novaNota) {
+    if (novaNota.modelo && novaNota.modelo !== "55") {
+      return "Este documento é modelo " + novaNota.modelo + " (não é NF-e modelo 55). O espelho de devolução só é gerado a partir da NF-e de venda da Tamandaré.";
+    }
+    if (novaNota.tpNF === "0") {
+      return "Esta é uma nota de ENTRADA. Para gerar o espelho, carregue a NF-e de venda emitida pela Tamandaré para o cliente.";
+    }
+    if (novaNota.cStat === "101" || novaNota.cStat === "151") {
+      return "Esta NF-e consta como CANCELADA no protocolo de autorização. Não é possível gerar espelho de devolução a partir dela.";
+    }
+    var emitente = normalizarNome(novaNota.emitente);
+    if (emitente && emitente.indexOf("MARQUI") !== 0 && emitente.indexOf("TAMANDARE") !== 0) {
+      return (
+        "O emitente desta nota é \"" + novaNota.emitente + "\", que não é a Tamandaré Tintas (Marqui Venturini). " +
+        "O espelho só pode ser gerado a partir da nossa NF-e de venda. Confira se carregou o arquivo certo" +
+        (novaNota.origem === "pdf" ? " — se a leitura do PDF tiver falhado, carregue o XML." : ".")
+      );
+    }
+    if (!emitente && novaNota.origem !== "pdf") {
+      return "Não consegui identificar o emitente desta nota. Confira se é a NF-e de venda da Tamandaré.";
+    }
+    return "";
+  }
+
   function carregarNota(novaNota) {
-    nota = novaNota;
     if (novaNota && novaNota.origem === "xml") {
       notaXmlDanfe = novaNota;
     }
+    var erroValidacao = validarNotaEspelho(novaNota);
+    if (erroValidacao) {
+      mostrarErro(erroValidacao);
+      return;
+    }
+    nota = novaNota;
     esconderStatus();
     limparErro();
     elResultado.classList.add("oculto");
@@ -201,9 +241,8 @@
       var chk = elItens.querySelector('input[type="checkbox"][data-idx="' + idx + '"]');
       var inp = elItens.querySelector('input[data-qtd="' + idx + '"]');
       chk.checked = marcar;
-      if (!marcar) {
-        inp.value = 0;
-      }
+      // Selecionar já preenche a quantidade total; o operador reduz se for parcial
+      inp.value = marcar ? item.qtd : 0;
     });
     atualizarValores();
   }

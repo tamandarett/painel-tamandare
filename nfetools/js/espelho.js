@@ -14,14 +14,14 @@
       return "⚠️ A razão social do cliente segue o padrão de MEI. Confirme na consulta do SIMEI (link no Painel Rápido): se for MEI estabelecido em SP, quem emite a nota de entrada é a Tamandaré Tintas.";
     }
     if (nota.clienteIndIE === "9" || !nota.clienteIE) {
-      return "⚠️ Cliente sem inscrição estadual nesta nota (não contribuinte). Verifique no SINTEGRA/SIMEI: se for MEI de SP ou não contribuinte, quem emite a nota de entrada é a Tamandaré Tintas. Se for construtora, ela emite a devolução sem destacar o ICMS.";
+      return "⚠️ Cliente sem inscrição estadual nesta nota (não contribuinte). Verifique no SINTEGRA/SIMEI: se for MEI de SP ou não contribuinte, quem emite a nota de entrada é a Tamandaré Tintas. Se for construtora não contribuinte, ela emite a devolução sem destacar o ICMS (se tiver atividade sujeita ao ICMS, destaca normalmente).";
     }
     return "";
   }
 
   function alertaOrigem(nota) {
     if (nota.origem !== "pdf") return "";
-    var msg = "ℹ️ Dados extraídos do DANFE em PDF. Confira os valores antes de enviar ao cliente (quando disponível, prefira o arquivo XML).";
+    var msg = "ℹ️ Dados extraídos do DANFE em PDF. Confira os valores antes de enviar ao cliente (quando disponível, prefira o arquivo XML). O ICMS-ST não é lido do PDF: se a nota tiver itens com ST, use o XML para o espelho sair completo.";
     if (nota.descontoRateado) {
       msg += " O desconto total da nota foi rateado entre os itens no padrão GIX.";
     }
@@ -40,8 +40,13 @@
     var tot = {
       vProd: 0,
       vDesc: 0,
+      vFrete: 0,
+      vSeg: 0,
+      vOutro: 0,
+      vIPI: 0,
       vBC: 0,
       vICMS: 0,
+      vBCST: 0,
       vICMSST: 0,
       vIBS: 0,
       vCBS: 0
@@ -51,8 +56,13 @@
       .map(function (s) {
         tot.vProd += s.calc.vProd;
         tot.vDesc += s.calc.vDesc;
+        tot.vFrete += s.calc.vFrete || 0;
+        tot.vSeg += s.calc.vSeg || 0;
+        tot.vOutro += s.calc.vOutro || 0;
+        tot.vIPI += s.calc.vIPI || 0;
         tot.vBC += s.calc.vBC;
         tot.vICMS += s.calc.vICMS;
+        tot.vBCST += s.calc.vBCST || 0;
         tot.vICMSST += s.calc.vICMSST;
         tot.vIBS += s.calc.vIBS;
         tot.vCBS += s.calc.vCBS;
@@ -76,7 +86,7 @@
       })
       .join("");
 
-    var vTotal = U.r2(tot.vProd - tot.vDesc);
+    var vTotal = U.r2(tot.vProd - tot.vDesc + tot.vFrete + tot.vSeg + tot.vOutro + tot.vIPI + tot.vICMSST);
     var dadosAdic = textoDadosAdicionais(nota, ehDevolucaoTotal);
     var temIbsCbs = U.r2(tot.vIBS) > 0 || U.r2(tot.vCBS) > 0;
 
@@ -114,11 +124,16 @@
       '<div class="totais">' +
         "Total dos produtos: <strong>" + U.brl(U.r2(tot.vProd)) + "</strong>" +
         "<br>Desconto: <strong>" + U.brl(U.r2(tot.vDesc)) + "</strong>" +
+        (U.r2(tot.vFrete) > 0 ? "<br>Frete: <strong>" + U.brl(U.r2(tot.vFrete)) + "</strong>" : "") +
+        (U.r2(tot.vSeg) > 0 ? "<br>Seguro: <strong>" + U.brl(U.r2(tot.vSeg)) + "</strong>" : "") +
+        (U.r2(tot.vOutro) > 0 ? "<br>Outras despesas: <strong>" + U.brl(U.r2(tot.vOutro)) + "</strong>" : "") +
+        (U.r2(tot.vIPI) > 0 ? "<br>IPI: <strong>" + U.brl(U.r2(tot.vIPI)) + "</strong>" : "") +
+        (U.r2(tot.vICMSST) > 0
+          ? "<br>ICMS-ST retido anteriormente (itens CST 060): <strong>" + U.brl(U.r2(tot.vICMSST)) + "</strong>" +
+            (U.r2(tot.vBCST) > 0 ? " · Base de cálculo do ICMS-ST: <strong>" + U.brl(U.r2(tot.vBCST)) + "</strong>" : "")
+          : "") +
         "<br>Valor total da devolução: <strong>" + U.brl(vTotal) + "</strong>" +
         "<br>Base de cálculo do ICMS: <strong>" + U.brl(U.r2(tot.vBC)) + "</strong> · Valor do ICMS: <strong>" + U.brl(U.r2(tot.vICMS)) + "</strong>" +
-        (U.r2(tot.vICMSST) > 0
-          ? "<br>ICMS-ST retido anteriormente (itens CST 060): <strong>" + U.brl(U.r2(tot.vICMSST)) + "</strong>"
-          : "") +
         (temIbsCbs
           ? "<br>IBS / CBS proporcional (informativo): IBS <strong>" + U.brl(U.r2(tot.vIBS)) + "</strong> · CBS <strong>" + U.brl(U.r2(tot.vCBS)) + "</strong>"
           : "") +
@@ -131,7 +146,7 @@
       "<h3>Como emitir conforme o seu caso</h3>" +
       "<ul>" +
         "<li><strong>Contribuinte do ICMS:</strong> emita a devolução como espelho da nota original, <strong>destacando o ICMS</strong> (no total e em cada produto CST 000) com a mesma base e alíquota dos itens acima (proporcional na devolução parcial).</li>" +
-        "<li><strong>Construtora:</strong> emita espelhando os elementos da nota original, mas <strong>sem destacar o ICMS</strong>. CFOP 5.210 se a obra é para terceiros; 5.949 se é obra própria.</li>" +
+        "<li><strong>Construtora não contribuinte:</strong> emita espelhando os elementos da nota original, mas <strong>sem destacar o ICMS</strong>. CFOP 5.210 se a obra é para terceiros; 5.949 se é obra própria. Se a construtora tiver atividade sujeita ao ICMS (contribuinte), devolve destacando o ICMS como no item acima.</li>" +
         "<li><strong>Simples Nacional:</strong> na devolução por NF-e (modelo 55), destaque a base de cálculo e o ICMS nos campos próprios utilizando o <strong>CSOSN 900</strong> (Resolução CGSN nº 140/2018, art. 59, § 9º).</li>" +
         "<li><strong>MEI (Estado de SP) ou cliente sem inscrição estadual:</strong> você não emite a nota — a Tamandaré Tintas emite a nota de entrada. Fale com a loja.</li>" +
       "</ul>" +

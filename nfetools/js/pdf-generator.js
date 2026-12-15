@@ -47,6 +47,15 @@
     var fontItem = compacto ? 6.5 : 7.5;
     var padItem = compacto ? 1.1 : 1.5;
 
+    // Quebra de página manual: as seções desenhadas com doc.text não paginam
+    // sozinhas; sem isto, uma seção pode cair fora da página e sumir do PDF.
+    function garantirEspaco(alturaNecessaria) {
+      if (y + alturaNecessaria > pageH - margin) {
+        doc.addPage();
+        y = margin;
+      }
+    }
+
     // 1. Cabeçalho institucional com Logo (Base64 embutido, funciona offline e em file://)
     var logoDataUrl = global.TAMANDARE_LOGO_DATA_URL;
     var textoX = margin;
@@ -110,12 +119,17 @@
     doc.text("Itens e valores (espelho da nota original, proporcional à quantidade devolvida)", margin, y + 2);
     y += 3.5;
 
-    var tot = { vProd: 0, vDesc: 0, vBC: 0, vICMS: 0, vICMSST: 0, vIBS: 0, vCBS: 0 };
+    var tot = { vProd: 0, vDesc: 0, vFrete: 0, vSeg: 0, vOutro: 0, vIPI: 0, vBC: 0, vICMS: 0, vBCST: 0, vICMSST: 0, vIBS: 0, vCBS: 0 };
     var bodyItens = sel.map(function (s) {
       tot.vProd += s.calc.vProd;
       tot.vDesc += s.calc.vDesc;
+      tot.vFrete += s.calc.vFrete || 0;
+      tot.vSeg += s.calc.vSeg || 0;
+      tot.vOutro += s.calc.vOutro || 0;
+      tot.vIPI += s.calc.vIPI || 0;
       tot.vBC += s.calc.vBC;
       tot.vICMS += s.calc.vICMS;
+      tot.vBCST += s.calc.vBCST || 0;
       tot.vICMSST += s.calc.vICMSST;
       tot.vIBS += s.calc.vIBS;
       tot.vCBS += s.calc.vCBS;
@@ -171,19 +185,31 @@
     y = doc.lastAutoTable.finalY + 3;
 
     // 5. Resumo de totais
-    var vTotal = U.r2(tot.vProd - tot.vDesc);
+    var vTotal = U.r2(tot.vProd - tot.vDesc + tot.vFrete + tot.vSeg + tot.vOutro + tot.vIPI + tot.vICMSST);
     var totaisLinhas = [
       "Total dos produtos: " + U.brl(U.r2(tot.vProd)) + "   |   Desconto: " + U.brl(U.r2(tot.vDesc)) + "   |   Valor total da devolução: " + U.brl(vTotal),
       "Base de cálculo do ICMS: " + U.brl(U.r2(tot.vBC)) + "   |   Valor do ICMS: " + U.brl(U.r2(tot.vICMS))
     ];
+    var extrasTotais = [];
+    if (U.r2(tot.vFrete) > 0) extrasTotais.push("Frete: " + U.brl(U.r2(tot.vFrete)));
+    if (U.r2(tot.vSeg) > 0) extrasTotais.push("Seguro: " + U.brl(U.r2(tot.vSeg)));
+    if (U.r2(tot.vOutro) > 0) extrasTotais.push("Outras despesas: " + U.brl(U.r2(tot.vOutro)));
+    if (U.r2(tot.vIPI) > 0) extrasTotais.push("IPI: " + U.brl(U.r2(tot.vIPI)));
+    if (extrasTotais.length) {
+      totaisLinhas.splice(1, 0, extrasTotais.join("   |   "));
+    }
     if (U.r2(tot.vICMSST) > 0) {
-      totaisLinhas.push("ICMS-ST retido anteriormente (CST 060): " + U.brl(U.r2(tot.vICMSST)));
+      totaisLinhas.push(
+        "ICMS-ST retido anteriormente (CST 060): " + U.brl(U.r2(tot.vICMSST)) +
+          (U.r2(tot.vBCST) > 0 ? "   |   Base de cálculo do ICMS-ST: " + U.brl(U.r2(tot.vBCST)) : "")
+      );
     }
     if (U.r2(tot.vIBS) > 0 || U.r2(tot.vCBS) > 0) {
       totaisLinhas.push("IBS / CBS proporcional (informativo): IBS " + U.brl(U.r2(tot.vIBS)) + "   |   CBS " + U.brl(U.r2(tot.vCBS)));
     }
 
     var totH = totaisLinhas.length * 3.8 + 3;
+    garantirEspaco(totH + 3.5);
     doc.setFillColor(248, 250, 252);
     doc.setDrawColor(226, 232, 240);
     doc.roundedRect(margin, y, contentW, totH, 1.5, 1.5, "FD");
@@ -196,12 +222,6 @@
     y += totH + 3.5;
 
     // 6. Dados Adicionais
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(8.5);
-    doc.setTextColor(183, 28, 28);
-    doc.text("Dados Adicionais (informações complementares para a NF-e)", margin, y + 2);
-    y += 3.5;
-
     var tipo = ehDevolucaoTotal ? "total" : "parcial";
     var dadosAdic =
       "Devolução " + tipo + " referente à NF-e nº " + (nota.numero || "—") +
@@ -212,6 +232,16 @@
     doc.setFontSize(7.5);
     var dadosLinhas = doc.splitTextToSize(dadosAdic, contentW - 6);
     var dadosH = dadosLinhas.length * 3.4 + 3;
+    garantirEspaco(3.5 + dadosH + 3.5);
+
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(8.5);
+    doc.setTextColor(183, 28, 28);
+    doc.text("Dados Adicionais (informações complementares para a NF-e)", margin, y + 2);
+    y += 3.5;
+
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(7.5);
     doc.setFillColor(248, 250, 252);
     doc.setDrawColor(226, 232, 240);
     doc.roundedRect(margin, y, contentW, dadosH, 1.5, 1.5, "FD");
@@ -220,29 +250,39 @@
     y += dadosH + 3.5;
 
     // 7. Como emitir conforme o seu caso
+    var regras = [
+      "• Contribuinte do ICMS: emita a devolução como espelho da nota original, destacando o ICMS (no total e em cada produto CST 000) com a mesma base e alíquota dos itens acima (proporcional na devolução parcial).",
+      "• Construtora não contribuinte: emita espelhando os elementos da nota original, mas sem destacar o ICMS. CFOP 5.210 se a obra é para terceiros; 5.949 se é obra própria. Se a construtora tiver atividade sujeita ao ICMS (contribuinte), devolve destacando o ICMS como no item acima.",
+      "• Simples Nacional: na devolução por NF-e (modelo 55), destaque a base de cálculo e o ICMS nos campos próprios utilizando o CSOSN 900 (Resolução CGSN nº 140/2018, art. 59, § 9º).",
+      "• MEI (Estado de SP) ou cliente sem inscrição estadual: você não emite a nota — a Tamandaré Tintas emite a nota de entrada. Fale com a loja."
+    ];
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(7.2);
+    var regrasLinhas = regras.map(function (r) {
+      return doc.splitTextToSize(r, contentW);
+    });
+    var regrasH = regrasLinhas.reduce(function (acc, rl) {
+      return acc + rl.length * 3.1 + 0.6;
+    }, 0);
+    garantirEspaco(4 + regrasH + 1.5);
+
     doc.setFont("helvetica", "bold");
     doc.setFontSize(8.5);
     doc.setTextColor(183, 28, 28);
     doc.text("Como emitir conforme o seu caso", margin, y + 2);
     y += 4;
 
-    var regras = [
-      "• Contribuinte do ICMS: emita a devolução como espelho da nota original, destacando o ICMS (no total e em cada produto CST 000) com a mesma base e alíquota dos itens acima (proporcional na devolução parcial).",
-      "• Construtora: emita espelhando os elementos da nota original, mas sem destacar o ICMS. CFOP 5.210 se a obra é para terceiros; 5.949 se é obra própria.",
-      "• Simples Nacional: na devolução por NF-e (modelo 55), destaque a base de cálculo e o ICMS nos campos próprios utilizando o CSOSN 900 (Resolução CGSN nº 140/2018, art. 59, § 9º).",
-      "• MEI (Estado de SP) ou cliente sem inscrição estadual: você não emite a nota — a Tamandaré Tintas emite a nota de entrada. Fale com a loja."
-    ];
     doc.setFont("helvetica", "normal");
     doc.setFontSize(7.2);
     doc.setTextColor(45, 55, 72);
-    regras.forEach(function (r) {
-      var rl = doc.splitTextToSize(r, contentW);
+    regrasLinhas.forEach(function (rl) {
       doc.text(rl, margin, y + 1.5);
       y += rl.length * 3.1 + 0.6;
     });
     y += 1.5;
 
     // 8. Tabela de CFOP
+    garantirEspaco(32);
     doc.setFont("helvetica", "bold");
     doc.setFontSize(8.5);
     doc.setTextColor(183, 28, 28);
@@ -277,6 +317,7 @@
     y = doc.lastAutoTable.finalY + 3.5;
 
     // 9. Embasamento legal + QR Code único
+    garantirEspaco(3.5 + 18 + 3.5);
     doc.setFont("helvetica", "bold");
     doc.setFontSize(8.5);
     doc.setTextColor(183, 28, 28);
@@ -321,7 +362,12 @@
     doc.setFont("helvetica", "normal");
     doc.setFontSize(6.5);
     var rodapeLinhas = doc.splitTextToSize(rodapeTxt, contentW);
-    var rodapeY = Math.max(y + qrSize + 10, pageH - margin - rodapeLinhas.length * 2.8);
+    var rodapeH = rodapeLinhas.length * 2.8;
+    if (y + qrSize + 10 + rodapeH > pageH - margin) {
+      doc.addPage();
+      y = margin;
+    }
+    var rodapeY = Math.max(y + qrSize + 10, pageH - margin - rodapeH);
     doc.setDrawColor(226, 232, 240);
     doc.setLineWidth(0.2);
     doc.line(margin, rodapeY - 2, pageW - margin, rodapeY - 2);
