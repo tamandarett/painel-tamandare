@@ -16,13 +16,13 @@
       <img src="assets/img/logo.png" alt="Tamandaré Tintas" class="topo-logo">
       <div class="topo-texto">
         <h1>Espelho de Nota Fiscal de Devolução</h1>
-        <p class="sub">Carregue o <strong>XML da NF-e</strong> (preferencial) ou o <strong>DANFE em PDF</strong> para gerar o espelho de devolução, ou abra o XML completo no visualizador DANFE Modelo 55.</p>
+        <p class="sub">Carregue o <strong>XML da NF-e</strong> (preferencial) ou o <strong>DANFE em PDF</strong> para gerar o espelho de devolução, ou abra o XML completo no visualizador DANFE.</p>
       </div>
     </header>
 
     <nav class="abas-modo nao-imprimir" aria-label="Modo de operação">
       <button type="button" class="aba ativo" id="abaDevolucao">Espelho de Devolução</button>
-      <button type="button" class="aba" id="abaVisualizador">Visualizador de XML (DANFE + Pedido)</button>
+      <button type="button" class="aba" id="abaVisualizador">Visualizador de XML</button>
     </nav>
 
     <div id="painelDevolucao">
@@ -33,7 +33,6 @@
         <p class="drop-sub">Formatos aceitos: <code>.xml</code> (NF-e) ou <code>.pdf</code> (DANFE digital)</p>
         <div class="acoes-upload">
           <button type="button" id="btnArquivo">Selecionar XML ou PDF</button>
-          <button type="button" class="sec" id="btnExemplo">Usar exemplo fictício</button>
         </div>
         <input type="file" id="arquivo" accept=".xml,.pdf,text/xml,application/xml,application/pdf" class="oculto">
       </div>
@@ -94,7 +93,7 @@
     <div id="painelVisualizador" class="oculto">
       <section class="card nao-imprimir" id="cardUploadXmlDanfe">
         <div class="drop" id="dropXmlDanfe">
-          <p class="drop-titulo">Arraste o XML da NF-e aqui para visualizar o DANFE Modelo 55</p>
+          <p class="drop-titulo">Arraste o XML da NF-e aqui para visualizar o DANFE</p>
           <p class="drop-sub">Exibe todos os impostos (ICMS, IPI, PIS, COFINS, IBS/CBS), observações e o <strong>número de pedido do cliente (xPed)</strong>.</p>
           <div class="acoes-upload">
             <button type="button" id="btnArquivoXmlDanfe">Selecionar XML</button>

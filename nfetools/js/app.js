@@ -370,14 +370,6 @@
     if (elInput.files[0]) tratarArquivo(elInput.files[0]);
   });
 
-  document.getElementById("btnExemplo").addEventListener("click", function () {
-    try {
-      carregarNota(window.XmlNFeParser.parse(window.XmlNFeParser.EXEMPLO_XML, true));
-    } catch (e) {
-      mostrarErro(e.message);
-    }
-  });
-
   ["dragover", "dragenter"].forEach(function (ev) {
     elDrop.addEventListener(ev, function (e) {
       e.preventDefault();
