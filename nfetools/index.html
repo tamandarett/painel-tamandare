@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Espelho de Nota Fiscal de Devolução | Tamandaré Tintas</title>
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="topo nao-imprimir">
+      <img src="assets/img/logo.png" alt="Tamandaré Tintas" class="topo-logo">
+      <div class="topo-texto">
+        <h1>Espelho de Nota Fiscal de Devolução</h1>
+        <p class="sub">Carregue o <strong>XML da NF-e</strong> (preferencial) ou o <strong>DANFE em PDF</strong> para gerar o espelho de devolução, ou abra o XML completo no visualizador DANFE Modelo 55.</p>
+      </div>
+    </header>
+
+    <nav class="abas-modo nao-imprimir" aria-label="Modo de operação">
+      <button type="button" class="aba ativo" id="abaDevolucao">Espelho de Devolução</button>
+      <button type="button" class="aba" id="abaVisualizador">Visualizador de XML (DANFE + Pedido)</button>
+    </nav>
+
+    <div id="painelDevolucao">
+
+    <section class="card nao-imprimir" id="cardUpload">
+      <div class="drop" id="drop">
+        <p class="drop-titulo">Arraste o XML ou PDF (DANFE) da NF-e aqui</p>
+        <p class="drop-sub">Formatos aceitos: <code>.xml</code> (NF-e) ou <code>.pdf</code> (DANFE digital)</p>
+        <div class="acoes-upload">
+          <button type="button" id="btnArquivo">Selecionar XML ou PDF</button>
+          <button type="button" class="sec" id="btnExemplo">Usar exemplo fictício</button>
+        </div>
+        <input type="file" id="arquivo" accept=".xml,.pdf,text/xml,application/xml,application/pdf" class="oculto">
+      </div>
+      <div class="status-leitura oculto" id="statusLeitura"></div>
+      <div class="erro oculto" id="erro"></div>
+    </section>
+
+    <section class="card nao-imprimir oculto" id="selecao">
+      <div class="selecao-topo">
+        <div class="meta" id="cabecalhoNota"></div>
+        <button type="button" class="sec btn-pequeno" id="btnTrocarNota">Trocar nota</button>
+      </div>
+
+      <div class="alerta oculto" id="alertaOrigem"></div>
+      <div class="alerta oculto" id="alertaPerfil"></div>
+
+      <div class="barra-acoes">
+        <div class="acoes-rapidas">
+          <button type="button" class="sec btn-pequeno" id="btnSelecionarTodos">Selecionar todos</button>
+          <button type="button" class="sec btn-pequeno" id="btnLimparSelecao">Limpar seleção</button>
+          <button type="button" class="sec btn-pequeno" id="btnDevolucaoTotal">Devolução total</button>
+        </div>
+        <span class="resumo-selecao" id="resumoSelecao"></span>
+      </div>
+
+      <div class="tabela-scroll">
+        <table class="tabela-selecao">
+          <thead>
+            <tr>
+              <th class="col-chk"><input type="checkbox" id="chkMestre" title="Selecionar ou desmarcar todos"></th>
+              <th>Item</th>
+              <th class="num">Qtd. original</th>
+              <th class="num">Qtd. a devolver</th>
+              <th class="num">Valor</th>
+              <th class="num">Desconto</th>
+              <th class="num">Base ICMS</th>
+              <th class="num">ICMS</th>
+            </tr>
+          </thead>
+          <tbody id="itens"></tbody>
+        </table>
+      </div>
+
+      <div class="rodape-selecao">
+        <button type="button" id="btnGerar">Gerar espelho</button>
+      </div>
+    </section>
+
+    <section class="card oculto" id="resultado">
+      <div class="espelho" id="espelho"></div>
+      <div class="acoes-resultado nao-imprimir">
+        <button type="button" id="btnSalvarPdf">Salvar PDF</button>
+        <button type="button" class="sec" id="btnAjustar">Ajustar itens</button>
+      </div>
+    </section>
+    </div>
+
+    <div id="painelVisualizador" class="oculto">
+      <section class="card nao-imprimir" id="cardUploadXmlDanfe">
+        <div class="drop" id="dropXmlDanfe">
+          <p class="drop-titulo">Arraste o XML da NF-e aqui para visualizar o DANFE Modelo 55</p>
+          <p class="drop-sub">Exibe todos os impostos (ICMS, IPI, PIS, COFINS, IBS/CBS), observações e o <strong>número de pedido do cliente (xPed)</strong>.</p>
+          <div class="acoes-upload">
+            <button type="button" id="btnArquivoXmlDanfe">Selecionar XML</button>
+          </div>
+          <input type="file" id="arquivoXmlDanfe" accept=".xml,text/xml,application/xml" class="oculto">
+        </div>
+        <div class="erro oculto" id="erroXmlDanfe"></div>
+      </section>
+
+      <section class="card oculto" id="resultadoDanfe">
+        <div class="acoes-danfe-topo nao-imprimir">
+          <button type="button" id="btnSalvarPdfDanfe">Salvar PDF (DANFE XML)</button>
+          <button type="button" class="sec" id="btnTrocarXmlDanfe">Trocar XML</button>
+        </div>
+        <div class="danfe-wrap" id="danfeContainer"></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="aviso-bloqueio-impressao">
+    A impressão direta desta página está desabilitada. Utilize o botão <strong>Salvar PDF</strong> para baixar o arquivo e, em seguida, abra o PDF salvo para imprimir.
+  </div>
+
+  <script src="js/vendor/qrcode.min.js"></script>
+  <script src="js/vendor/pdf.min.js"></script>
+  <script src="js/vendor/jspdf.umd.min.js"></script>
+  <script src="js/vendor/jspdf.plugin.autotable.min.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/logo-data.js"></script>
+  <script src="js/xml-parser.js"></script>
+  <script src="js/pdf-parser.js"></script>
+  <script src="js/espelho.js"></script>
+  <script src="js/danfe-viewer.js"></script>
+  <script src="js/pdf-generator.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
