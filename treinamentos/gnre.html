@@ -98,8 +98,15 @@
 
                 <div class="alert-info">
                     <i class="fa-solid fa-triangle-exclamation"></i>
-                    <strong>Não cadastre endereço de entrega em São Paulo repetindo o CNPJ do cliente de outro estado.</strong> A SEFAZ confere o CNPJ/CPF do local de entrega e, se ele não tiver cadastro naquele endereço, a nota é rejeitada com a mensagem 185. Se quem vai receber é o próprio cliente e ele não tem filial em São Paulo, não force o endereço: a entrega deve ser feita no endereço do cadastro dele, como venda interestadual normal.
+                    <strong>Não cadastre endereço de entrega em São Paulo repetindo o CNPJ do cliente de outro estado.</strong> A SEFAZ confere o CNPJ/CPF do local de entrega e, se ele não tiver cadastro naquele endereço, a nota é rejeitada com a mensagem 185. Se quem vai receber é o próprio cliente e ele não tem filial em São Paulo, não force o endereço: se ele for retirar a mercadoria na loja, use o procedimento de retirada no balcão abaixo; se a mercadoria for entregue fora de São Paulo, é venda interestadual normal, no endereço do cadastro dele.
                 </div>
+
+                <div class="manual-section-title">Cliente de outro estado retirando no balcão</div>
+                <p>Quando o cliente de outro estado <strong>retira a mercadoria na loja</strong>, a operação é interna em São Paulo pelo RICMS, mesmo o cliente sendo de fora. Nesse caso <strong>não se cadastra endereço nenhum</strong>: a nota sai com o endereço do cadastro do cliente.</p>
+                <p><strong>1.</strong> No Lançamento de Venda, selecione a opção de <strong>retirada no balcão</strong>.</p>
+                <p><strong>2.</strong> Altere a Natureza da Operação para <strong>001 – Venda SP</strong>, usando o atalho da tecla <strong>F9</strong>.</p>
+                <p><strong>3.</strong> Insira a observação legal da operação interna (a mesma do procedimento acima), sem alterações.</p>
+                <p><strong>4.</strong> Confira o campo <strong>Tributos zerado</strong> e, depois de emitir, o <strong>CFOP começando com 5</strong>. Se sair começando com 6, a nota foi tratada como interestadual: não envie, corrija antes.</p>
 
                 <div class="manual-section-title">Checklist rápido</div>
                 <ul class="manual-list">
@@ -107,6 +114,7 @@
                     <li>Código do recebedor informado no campo Destinatário da aba Entrega.</li>
                     <li>Observação legal inserida corretamente.</li>
                     <li>Campo Tributos zerado.</li>
+                    <li>Retirada no balcão: opção de retirada selecionada e Natureza da Operação em 001 – Venda SP, sem cadastrar endereço novo.</li>
                     <li>CFOP da nota emitida começando com <strong>5</strong> (operação interna em São Paulo). Se sair começando com 6, a nota foi tratada como interestadual: não envie, corrija antes.</li>
                 </ul>
 
