@@ -309,7 +309,11 @@
       "entrega em sp",
       "cliente fora do estado",
       "nao contribuinte outro estado",
-      "guia de recolhimento"
+      "guia de recolhimento",
+      "retirada no balcao",
+      "retira na loja",
+      "venda sp",
+      "natureza 001"
     ],
     "resumo": "Na venda para cliente de outro estado, o diferencial de alíquota (DIFAL) só gera GNRE para a Tamandaré quando o cliente é não contribuinte. Com entrega dentro de São Paulo para recebedor identificado, a operação é interna e não recolhe GNRE.",
     "passos": [
@@ -317,6 +321,7 @@
       "Cliente não contribuinte de outro estado com entrega fora de SP: o DIFAL é recolhido pela Tamandaré via GNRE.",
       "Entrega em SP: identifique quem vai receber; se não estiver cadastrado, cadastre o recebedor no GIX.",
       "No pedido, informe o código do recebedor no campo Destinatário da aba Entrega do Lançamento de Venda.",
+      "Cliente de outro estado retirando no balcão: operação interna — não cadastre endereço; selecione a retirada no balcão e mude a Natureza da Operação para 001 – Venda SP (F9).",
       "Insira a observação legal da operação interna e confira se o campo Tributos ficou zerado.",
       "Nunca cadastre endereço de entrega em SP repetindo o CNPJ do cliente de outro estado: a nota é rejeitada (Rejeição 185)."
     ],
