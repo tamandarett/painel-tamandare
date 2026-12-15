@@ -434,3 +434,33 @@ function fecharAvisoFormularios() {
 document.getElementById('modal-formularios').addEventListener('click', function (e) {
     if (e.target === this) fecharAvisoFormularios();
 });
+
+// ==========================================
+// ESPELHO DE DEVOLUÇÃO: AVISO NA PRIMEIRA VEZ
+// Mesmo comportamento do aviso de Formulários: no primeiro clique
+// mostra o aviso e não abre o link; a partir do segundo clique abre
+// normalmente. Chave própria no localStorage, sem tocar nos links
+// personalizados (tt_custom_links_rapido) nem nas tarefas.
+// ==========================================
+const ESPELHO_AVISO_KEY = 'tt_espelho_aviso_visto';
+let espelhoAvisoExibido = false;
+try { espelhoAvisoExibido = localStorage.getItem(ESPELHO_AVISO_KEY) === '1'; } catch (e) {}
+
+function abrirEspelho(event) {
+    if (!espelhoAvisoExibido) {
+        event.preventDefault();
+        espelhoAvisoExibido = true;
+        try { localStorage.setItem(ESPELHO_AVISO_KEY, '1'); } catch (e) {}
+        document.getElementById('modal-espelho').style.display = 'flex';
+        return false;
+    }
+    return true;
+}
+
+function fecharAvisoEspelho() {
+    document.getElementById('modal-espelho').style.display = 'none';
+}
+
+document.getElementById('modal-espelho').addEventListener('click', function (e) {
+    if (e.target === this) fecharAvisoEspelho();
+});

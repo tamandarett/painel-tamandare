@@ -64,6 +64,7 @@
                         <li><a href="https://drive.google.com/drive/folders/1Bb5c4ULT6W4IRfHjOFZsxuY9Czh-lhxM" target="_blank"><div class="link-icon"><i class="fa-solid fa-book"></i></div><div class="link-text-wrapper"><span class="link-title">Docs Diversos</span></div></a></li>
                         <li><a href="caixa/" target="_blank"><div class="link-icon"><i class="fa-solid fa-calculator"></i></div><div class="link-text-wrapper"><span class="link-title">Registro de Caixa</span></div></a></li>
                         <li><a href="formularios/" target="_blank" id="link-formularios" onclick="return abrirFormularios(event)"><div class="link-icon"><i class="fa-solid fa-clipboard-list"></i></div><div class="link-text-wrapper"><span class="link-title">Formulários</span></div></a></li>
+                        <li><a href="nfetools/" target="_blank" id="link-espelho" onclick="return abrirEspelho(event)"><div class="link-icon"><i class="fa-solid fa-rotate-left"></i></div><div class="link-text-wrapper"><span class="link-title">Espelho de Devolução</span></div></a></li>
                         </ul>
                 </div>
             </div>
@@ -180,6 +181,13 @@
             <h3 id="modal-formularios-titulo"><i class="fa-solid fa-clipboard-list"></i>Formulários</h3>
             <p>Essa funcionalidade esta em testes, aguarde orientação para usar</p>
             <button class="btn-primary" onclick="fecharAvisoFormularios()">OK</button>
+        </div>
+    </div>
+    <div class="modal-overlay" id="modal-espelho" role="dialog" aria-modal="true" aria-labelledby="modal-espelho-titulo">
+        <div class="modal-caixa">
+            <h3 id="modal-espelho-titulo"><i class="fa-solid fa-rotate-left"></i>Espelho de Devolução</h3>
+            <p>Esta ferramenta ainda está em teste. Use com muita atenção: ela pode cometer erros. Antes de enviar o espelho ao cliente, confira visualmente os itens, as quantidades e os valores gerados.</p>
+            <button class="btn-primary" onclick="fecharAvisoEspelho()">OK</button>
         </div>
     </div>
     <div class="toast-notificacao"></div>
