@@ -33,7 +33,8 @@ const TRAINING_DETAILS = {
     "Vendas e Transferência entre lojas": { description: "Regras para vendas e transferências entre lojas do grupo.", link: "https://tamandarett.github.io/painel-tamandare/treinamentos/vendasentrelojas.html" },
     "Vendas para Prefeituras e Órgãos Públicos": { description: "Informe sobre retenção de alguns impostos em todas as vendas realizadas para prefeituras e alguns órgãos públicos.", link: "https://tamandarett.github.io/painel-tamandare/treinamentos/vendaorgaos.html" },
     "Manual de Compras das Lojas": { description: "Este manual tem como objetivo padronizar as compras realizadas diretamente pelas lojas.", link: "https://tamandarett.github.io/painel-tamandare/treinamentos/compras.html" },
-    "Análise de Crédito": { description: "Interprete os dados da ACIAI para análise de crédito segura.", link: "https://tamandarett.github.io/painel-tamandare/treinamentos/analisedecredito.html" }
+    "Análise de Crédito": { description: "Interprete os dados da ACIAI para análise de crédito segura.", link: "https://tamandarett.github.io/painel-tamandare/treinamentos/analisedecredito.html" },
+    "Rejeição 185 e Entrega em Outro Estado": { description: "O que fazer quando a NF-e é rejeitada pelos dados do local de entrega e como corrigir no GIX.", link: "https://tamandarett.github.io/painel-tamandare/treinamentos/rejeicao185.html" }
 };
 
 const STORE_DETAILS = {
