@@ -90,6 +90,8 @@
       .join("");
 
     var vTotal = U.r2(tot.vProd - tot.vDesc + tot.vFrete + tot.vSeg + tot.vOutro + tot.vIPI + tot.vICMSST);
+    var inter = U.ehInterestadual(nota);
+    var p = inter ? "6" : "5";
     var dadosAdic = textoDadosAdicionais(nota, ehDevolucaoTotal);
     var temIbsCbs = U.r2(tot.vIBS) > 0 || U.r2(tot.vCBS) > 0;
 
@@ -149,7 +151,7 @@
       "<h3>Como emitir conforme o seu caso</h3>" +
       "<ul>" +
         "<li><strong>Contribuinte do ICMS:</strong> emita a devolução como espelho da nota original, <strong>destacando o ICMS</strong> (no total e em cada produto CST 000) com a mesma base e alíquota dos itens acima (proporcional na devolução parcial).</li>" +
-        "<li><strong>Construtora não contribuinte:</strong> emita espelhando os elementos da nota original, mas <strong>sem destacar o ICMS</strong>. CFOP 5.210 se a obra é para terceiros; 5.949 se é obra própria. Se a construtora tiver atividade sujeita ao ICMS (contribuinte), devolve destacando o ICMS como no item acima.</li>" +
+        "<li><strong>Construtora não contribuinte:</strong> emita espelhando os elementos da nota original, mas <strong>sem destacar o ICMS</strong>. CFOP " + p + ".210 se a obra é para terceiros; " + p + ".949 se é obra própria. Se a construtora tiver atividade sujeita ao ICMS (contribuinte), devolve destacando o ICMS como no item acima.</li>" +
         "<li><strong>Simples Nacional:</strong> na devolução por NF-e (modelo 55), destaque a base de cálculo e o ICMS nos campos próprios utilizando o <strong>CSOSN 900</strong> (Resolução CGSN nº 140/2018, art. 59, § 9º).</li>" +
         "<li><strong>MEI (Estado de SP) ou cliente sem inscrição estadual:</strong> você não emite a nota — a Tamandaré Tintas emite a nota de entrada. Fale com a loja.</li>" +
       "</ul>" +
@@ -158,12 +160,17 @@
         "<table>" +
           "<thead><tr><th>Venda</th><th>Uso e consumo</th><th>Industrialização</th><th>Comercialização</th></tr></thead>" +
           "<tbody>" +
-            "<tr><td>5.102 / CST 000</td><td>5.556</td><td>5.201</td><td>5.202</td></tr>" +
-            "<tr><td>5.405 / CST 060</td><td>5.413</td><td>5.410</td><td>5.411</td></tr>" +
-            "<tr><td>Construtora</td><td colspan='3'>5.210 (obra para terceiros) · 5.949 (obra própria)</td></tr>" +
+            "<tr><td>" + p + ".102 / CST 000</td><td>" + p + ".556</td><td>" + p + ".201</td><td>" + p + ".202</td></tr>" +
+            (inter
+              ? "<tr><td>6.403 ou 6.404 / CST 010</td><td>6.413</td><td>6.410</td><td>6.411</td></tr>"
+              : "<tr><td>5.405 / CST 060</td><td>5.413</td><td>5.410</td><td>5.411</td></tr>") +
+            "<tr><td>Construtora</td><td colspan='3'>" + p + ".210 (obra para terceiros) · " + p + ".949 (obra própria)</td></tr>" +
           "</tbody>" +
         "</table>" +
       "</div>" +
+      (inter && U.r2(tot.vICMSST) > 0
+        ? '<p class="alerta">Devolução interestadual com ICMS-ST: o tratamento do ICMS-ST pode variar conforme o acordo entre os estados. <strong>Confirme com seu contador</strong> antes de emitir.</p>'
+        : "") +
       "<h3>Embasamento legal (aponte a câmera ou clique)</h3>" +
       '<div class="qr-unico">' +
         '<canvas id="qrEmbasamento"></canvas>' +
