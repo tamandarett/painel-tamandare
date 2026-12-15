@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Treinamento de Equipe - GNRE</title>
+    <title>GNRE e venda para clientes de fora do estado</title>
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
     <meta name="robots" content="noindex">
@@ -14,7 +14,6 @@
     <style>
         :root {
             --primary-color: #1e3a5f;
-            --link-color: #0056b3;
             --background-color: #f4f7f9;
             --card-background: #ffffff;
             --text-color: #333;
@@ -28,7 +27,6 @@
             padding: 20px;
         }
         .container { max-width: 900px; margin: auto; }
-
         .card {
             background-color: var(--card-background);
             border-radius: 12px;
@@ -36,211 +34,74 @@
             box-shadow: 0 4px 12px rgba(0,0,0,0.08);
             overflow: hidden;
         }
-        .card-content { padding: 25px 30px; }
+        .card-content { padding: 25px 30px; line-height: 1.6; }
         h1 { color: var(--primary-color); font-weight: 700; margin-bottom: 5px; }
-        .collapsible-header {
-            padding: 25px 30px;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: background-color 0.2s;
-        }
-        .collapsible-header:hover { background-color: #f8f9fa; }
-        .collapsible-content { height: 0; overflow: hidden; transition: height 0.5s cubic-bezier(.15,1.18,.74,1.18); padding: 0 30px; }
-        .collapsible-card.active .collapsible-content { padding-bottom: 25px; }
-        .toggle-icon { transition: transform 0.4s ease-out; }
-        .collapsible-card.active .toggle-icon { transform: rotate(180deg); }
-        .video-responsive {
-            position: relative; height: 0; overflow: hidden; margin-bottom: 20px; border-radius: 8px; padding-bottom: 56.25%;
-        }
-        .video-responsive iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);}
-        .manual-title { font-size: 1.3em; color: var(--primary-color); font-weight: 700; margin-bottom: 20px; }
         .manual-section-title { font-size: 1.15em; font-weight: bold; color: #1e3a5f; margin-top: 25px; margin-bottom: 10px; }
         .manual-list { margin-left: 20px; margin-bottom: 15px; }
-        .manual-img { max-width: 100%; display: block; margin: 22px auto 22px auto; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.07);}
         .alert-info {
             background-color: var(--alert-bg);
             color: #856404;
-            text-align: center;
             padding: 12px 18px;
             border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-            margin: 18px auto 18px auto;
+            margin: 18px 0;
             font-weight: 500;
-            max-width: 540px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-        }
-        .alert-info i { font-size: 1.25em; }
-        .alert-note {
-            background: #f8f9fa;
-            color: #0c5460;
-            text-align: center;
-            padding: 11px 18px;
-            border-radius: 8px;
-            margin: 18px auto 18px auto;
-            font-size: 0.98em;
-            max-width: 540px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-        }
-        .alert-pointer {
-            background-color: #e9ecef;
-            color: #495057;
-            text-align: center;
-            padding: 10px 18px;
-            border-radius: 8px;
-            margin: 18px auto 18px auto;
-            font-size: 1.01em;
-            font-weight: 600;
-            max-width: 540px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
         }
         @media (max-width: 600px) {
-            .card-content { padding: 10px 5px; }
-            .collapsible-content { padding: 0 5px; }
-            .alert-info, .alert-pointer, .alert-note { max-width: 100%; font-size: 0.97em;}
+            .card-content { padding: 15px; }
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1 style="text-align: center; margin-top: 20px;">Treinamento: GNRE</h1>
+        <h1 style="text-align: center; margin-top: 20px;">GNRE e venda para clientes de fora do estado</h1>
 
-        <div class="card collapsible-card active">
-            <div class="collapsible-header">
-                <h2><i class="fa-solid fa-video"></i> 1. Vídeo</h2>
-                <i class="fa-solid fa-chevron-down toggle-icon"></i>
-            </div>
-            <div class="collapsible-content">
-                <div class="card-content" style="padding-top: 0;">
-                    <div class="video-responsive">
-                        <iframe src="https://drive.google.com/file/d/1RrRAEBpcnsX1dH5yRTzrwzJKiSLk0LfE/preview" 
-                                frameborder="0" allowfullscreen>
-                        </iframe>
-                    </div>
+        <div class="card">
+            <div class="card-content">
+                <div class="alert-info">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <strong>Este tema está diretamente ligado à Rejeição 185.</strong> Antes de emitir a nota, leia também o manual <a href="rejeicao185.html">Rejeição 185 e entrega em outro estado na NF-e</a> — é ele que explica como informar corretamente quem vai receber a mercadoria, para a nota não ser rejeitada.
                 </div>
-            </div>
-        </div>
-        
-        <div class="card collapsible-card">
-            <div class="collapsible-header">
-                <h2><i class="fa-solid fa-book-open"></i> 2. Material de Apoio </h2>
-                <i class="fa-solid fa-chevron-down toggle-icon"></i>
-            </div>
-            <div class="collapsible-content">
-                <div class="card-content" style="padding-top: 0;">
-                    <div class="manual-title">Manual GNRE - Procedimento para Vendas com Entrega em São Paulo</div>
-                    
-                    <div class="manual-section-title">Quando não é necessário recolher GNRE</div>
-                    <p>Para vendas realizadas a clientes de outros estados, mas com entrega dentro do Estado de São Paulo, não é necessário recolher a GNRE. Para garantir isso, siga os passos abaixo:</p>
 
-                    <div class="manual-section-title">1. Cadastro do endereço de entrega</div>
-                    <ul class="manual-list">
-                        <li>No GIX, acesse: Cadastro &rarr; Pessoa Física / Pessoa Jurídica</li>
-                        <li>Inclua um endereço de entrega no Estado de São Paulo.</li>
-                    </ul>
-                    <div class="alert-info"><i class="fa-solid fa-triangle-exclamation"></i>
-                        <span>Importante: O dado mais importante é o CEP, é por ele que o GIX e a SEFAZ identifica o local e calcula os impostos.</span>
-                    </div>
-                    <img src="https://github.com/tamandarett/imagenstreinamento/blob/main/GNRE/gnre01.png?raw=true" class="manual-img" alt="Cadastro Endereço">
+                <p>Na venda para cliente de outro estado pode aparecer o <strong>diferencial de alíquota (DIFAL)</strong>, que é a diferença entre o ICMS do estado de destino e o ICMS interestadual. Nem sempre esse valor gera GNRE para a Tamandaré. Depende de quem está comprando e de onde a mercadoria será entregue.</p>
 
-                    <div class="manual-section-title">2. Inserir observação na venda</div>
-                    <ul class="manual-list">
-                        <li>No lançamento da venda, registre a seguinte observação sem alterações:</li>
-                    </ul>
-                    <blockquote style="background:#f8f9fa;border-left:4px solid #1e3a5f;padding:8px 16px;font-size:0.97em;">
-                        “Não aplicabilidade do recolhimento do ICMS Diferencial de Alíquotas por se tratar de operação interna, visto que a mercadoria é entregue e utilizada neste Estado, com base na RC 30071/2024 e conforme o princípio da circulação física dos bens na Lei Complementar nº 87/96.”
-                    </blockquote>
-                    <img src="https://github.com/tamandarett/imagenstreinamento/blob/main/GNRE/gnre02.png?raw=true" class="manual-img" alt="Observação na Venda">
+                <div class="manual-section-title">Quando a GNRE é (e quando não é) da Tamandaré</div>
+                <ul class="manual-list">
+                    <li><strong>Cliente contribuinte de outro estado:</strong> não gera GNRE para a Tamandaré. Se o produto tem substituição tributária, o diferencial já está dentro do ICMS-ST destacado na nota. Se não tem ST, quem recolhe o DIFAL é o próprio cliente, para o estado dele.</li>
+                    <li><strong>Cliente não contribuinte de outro estado, com entrega fora de São Paulo:</strong> o DIFAL é recolhido pela Tamandaré, via GNRE, para o estado de destino.</li>
+                    <li><strong>Cliente de outro estado, com entrega dentro de São Paulo:</strong> a mercadoria é entregue e utilizada neste estado, então a operação é tratada como interna e <strong>não recolhe GNRE</strong> — desde que quem vai receber esteja identificado na nota, conforme o procedimento abaixo.</li>
+                </ul>
 
-                    <div class="manual-section-title">3. Ajustar a natureza da operação</div>
-                    <ul class="manual-list">
-                        <li>No lançamento da venda, altere a Natureza da Operação para: <b>001 – Venda SP</b> usando o atalho da tecla F9.</li>
-                    </ul>
-                    <img src="https://github.com/tamandarett/imagenstreinamento/blob/main/GNRE/gnre03.png?raw=true" class="manual-img" alt="Natureza da Operação">
-                    <img src="https://github.com/tamandarett/imagenstreinamento/blob/main/GNRE/gnre04.png?raw=true" class="manual-img" alt="Tecla F9">
 
-                    <div class="manual-section-title">4. Ajustar o tipo para ICMS</div>
-                    <div class="alert-info"><i class="fa-solid fa-triangle-exclamation"></i>
-                        <span>Importante: Essa alteração deve ser feita apenas na venda, não no cadastro do cliente.</span>
-                    </div>
-                    <ul class="manual-list">
-                        <li>Ainda no pedido de venda, vá até a aba “Especiais”.</li>
-                        <li>O sistema, por padrão, assume o tipo de ICMS do cadastro do cliente.</li>
-                        <li>Altere manualmente para “Não Contribuinte”, mesmo que o cliente seja contribuinte.</li>
-                    </ul>
-                    <img src="https://github.com/tamandarett/imagenstreinamento/blob/main/GNRE/GNRE05.png?raw=true" class="manual-img" alt="Tipo ICMS">
-                    <div class="alert-note"><i class="fa-solid fa-magnifying-glass"></i>
-                        <span>Observação: Isso corrige uma limitação do sistema GIX, que deixou de calcular corretamente a GNRE em determinadas situações.</span>
-                    </div>
+                <div class="manual-section-title">Como saber se o produto tem ST</div>
+                <p>Olhe o <strong>CST</strong> do item no pedido ou na nota:</p>
+                <ul class="manual-list">
+                    <li><strong>CST 000:</strong> produto <strong>sem</strong> substituição tributária nesta operação.</li>
+                    <li><strong>CST 060:</strong> produto <strong>com</strong> ST — o ICMS já foi recolhido anteriormente.</li>
+                    <li><strong>CST 010:</strong> produto <strong>com</strong> ST cobrado nesta nota (comum na venda para outro estado).</li>
+                </ul>
 
-                    <div class="manual-section-title">5. Validação final</div>
-                    <ul class="manual-list">
-                        <li>Após todos os passos, confira se o campo Tributos está zerado.</li>
-                    </ul>
-                    <img src="https://github.com/tamandarett/imagenstreinamento/blob/main/GNRE/gnre06.png?raw=true" class="manual-img" alt="Tributos Zerados">
+                <div class="manual-section-title">Entrega em São Paulo: procedimento</div>
+                <p><strong>1. Identifique quem vai receber a mercadoria em São Paulo.</strong> Pode ser uma obra, um prestador de serviço, o cliente final ou outra empresa. Se o recebedor ainda não estiver cadastrado, cadastre-o no GIX em <strong>Cadastros &rarr; Clientes &rarr; Clientes</strong>, com o CNPJ ou CPF e o endereço de entrega corretos.</p>
+                <p><strong>2. Informe o recebedor no pedido.</strong> No Lançamento de Venda, na aba <strong>Entrega</strong>, informe o código do recebedor no campo <strong>Destinatário</strong>. É esse campo que leva os dados do local de entrega para a nota.</p>
+                <p><strong>3. Insira a observação na venda</strong>, sem alterações:</p>
+                <p style="margin-left: 20px;"><em>“Não aplicabilidade do recolhimento do ICMS Diferencial de Alíquotas por se tratar de operação interna, visto que a mercadoria é entregue e utilizada neste Estado, com base na RC 30071/2024 e conforme o princípio da circulação física dos bens na Lei Complementar nº 87/96.”</em></p>
+                <p><strong>4. Confira o campo Tributos.</strong> Antes de finalizar, confirme que ele ficou zerado, sem GNRE/DIFAL calculado.</p>
 
-                    <div class="manual-section-title">Checklist rápido</div>
-                    Antes de finalizar, confirme:
-                    <ul class="manual-list">
-                        <li>Endereço de entrega em SP cadastrado.</li>
-                        <li>Observação legal inserida corretamente.</li>
-                        <li>Natureza da operação ajustada para 001 – Venda SP.</li>
-                        <li>Tipo para ICMS marcado como Não Contribuinte.</li>
-                        <li>Campo Tributos zerado.</li>
-                    </ul>
-                    <div class="alert-pointer"><i class="fa-solid fa-hand-point-right"></i>
-                        <span>Assim, garante-se que a operação seja tratada como interna em São Paulo, sem necessidade de recolhimento da GNRE.</span>
-                    </div>
+                <div class="alert-info">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <strong>Não cadastre endereço de entrega em São Paulo repetindo o CNPJ do cliente de outro estado.</strong> A SEFAZ confere o CNPJ/CPF do local de entrega e, se ele não tiver cadastro naquele endereço, a nota é rejeitada com a mensagem 185. Se quem vai receber é o próprio cliente e ele não tem filial em São Paulo, não force o endereço: a entrega deve ser feita no endereço do cadastro dele, como venda interestadual normal.
                 </div>
+
+                <div class="manual-section-title">Checklist rápido</div>
+                <ul class="manual-list">
+                    <li>Recebedor em São Paulo identificado e cadastrado no GIX.</li>
+                    <li>Código do recebedor informado no campo Destinatário da aba Entrega.</li>
+                    <li>Observação legal inserida corretamente.</li>
+                    <li>Campo Tributos zerado.</li>
+                </ul>
+
             </div>
         </div>
     </div>
-    <script>
-        // Colapsar/Expandir cards corretamente com altura dinâmica
-        function setCollapsible(card, expanded) {
-            const content = card.querySelector('.collapsible-content');
-            if (expanded) {
-                content.style.height = content.scrollHeight + "px";
-                setTimeout(() => { content.style.height = "auto"; }, 500);
-            } else {
-                content.style.height = content.scrollHeight + "px";
-                void content.offsetWidth;
-                content.style.height = "0";
-            }
-        }
-        document.addEventListener('DOMContentLoaded', function() {
-            const cards = document.querySelectorAll('.collapsible-card');
-            cards.forEach(card => {
-                const header = card.querySelector('.collapsible-header');
-                const content = card.querySelector('.collapsible-content');
-                if (card === cards[0]) {
-                    card.classList.add('active');
-                    content.style.height = content.scrollHeight + "px";
-                    setTimeout(() => { content.style.height = "auto"; }, 500);
-                } else {
-                    content.style.height = "0";
-                }
-                header.addEventListener('click', function() {
-                    if (card.classList.contains('active')) {
-                        card.classList.remove('active');
-                        setCollapsible(card, false);
-                    } else {
-                        card.classList.add('active');
-                        setCollapsible(card, true);
-                    }
-                });
-            });
-        });
-    </script>
 </body>
 </html>

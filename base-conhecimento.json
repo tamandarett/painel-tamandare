@@ -297,25 +297,28 @@
   },
   {
     "id": "FISCAL-GNRE-002",
-    "titulo": "Isenção de GNRE (Entrega em SP)",
+    "titulo": "GNRE e Venda para Cliente de Fora do Estado",
     "area": "Fiscal",
     "palavras_chave": [
       "gnre",
-      "isenção gnre",
+      "diferencial de aliquota",
+      "difal",
+      "cliente de outro estado",
+      "venda interestadual",
+      "entrega em sao paulo",
       "entrega em sp",
-      "cliente de fora",
-      "observação gnre",
-      "icms diferencial",
-      "rc 30071/2024",
-      "não pagar gnre"
+      "cliente fora do estado",
+      "nao contribuinte outro estado",
+      "guia de recolhimento"
     ],
-    "resumo": "Passos para garantir a não aplicabilidade do GNRE em vendas para clientes de outros estados com entrega dentro de São Paulo.",
+    "resumo": "Na venda para cliente de outro estado, o diferencial de alíquota (DIFAL) só gera GNRE para a Tamandaré quando o cliente é não contribuinte. Com entrega dentro de São Paulo para recebedor identificado, a operação é interna e não recolhe GNRE.",
     "passos": [
-      "Cadastre o endereço de entrega no Estado de São Paulo no GIX (o CEP é fundamental).",
-      "Insira a observação legal exata na venda justificando a operação interna (RC 30071/2024).",
-      "Altere a Natureza da Operação para '001 - Venda SP' (tecla F9).",
-      "Na aba Especiais, altere o Tipo para ICMS para 'Não Contribuinte'.",
-      "Confirme se o campo Tributos ficou zerado."
+      "Cliente contribuinte de outro estado: não gera GNRE para a Tamandaré (com ST, o diferencial já está no ICMS-ST; sem ST, quem recolhe o DIFAL é o próprio cliente).",
+      "Cliente não contribuinte de outro estado com entrega fora de SP: o DIFAL é recolhido pela Tamandaré via GNRE.",
+      "Entrega em SP: identifique quem vai receber; se não estiver cadastrado, cadastre o recebedor no GIX.",
+      "No pedido, informe o código do recebedor no campo Destinatário da aba Entrega do Lançamento de Venda.",
+      "Insira a observação legal da operação interna e confira se o campo Tributos ficou zerado.",
+      "Nunca cadastre endereço de entrega em SP repetindo o CNPJ do cliente de outro estado: a nota é rejeitada (Rejeição 185)."
     ],
     "manual_url": "https://tamandarett.github.io/painel-tamandare/treinamentos/gnre.html"
   },
