@@ -313,16 +313,20 @@
       "retirada no balcao",
       "retira na loja",
       "venda sp",
-      "natureza 001"
+      "natureza 001",
+      "sem endereco fiscal",
+      "domicilio fiscal",
+      "filial em sao paulo",
+      "entrega motorista",
+      "entrega dentro de sao paulo"
     ],
-    "resumo": "Na venda para cliente de outro estado, o diferencial de alíquota (DIFAL) só gera GNRE para a Tamandaré quando o cliente é não contribuinte. Com entrega dentro de São Paulo para recebedor identificado, a operação é interna e não recolhe GNRE.",
+    "resumo": "Na venda para cliente de outro estado, o DIFAL só gera GNRE para a Tamandaré quando o cliente é não contribuinte e a mercadoria sai de São Paulo. Se a mercadoria fica em São Paulo, a operação é interna e não recolhe GNRE.",
     "passos": [
-      "Cliente contribuinte de outro estado: não gera GNRE para a Tamandaré (com ST, o diferencial já está no ICMS-ST; sem ST, quem recolhe o DIFAL é o próprio cliente).",
+      "Cliente contribuinte de outro estado: não gera GNRE de DIFAL para a Tamandaré (com ST, o diferencial já está no ICMS-ST, recolhido pela Tamandaré para o estado de destino; sem ST, quem recolhe o DIFAL é o próprio cliente).",
       "Cliente não contribuinte de outro estado com entrega fora de SP: o DIFAL é recolhido pela Tamandaré via GNRE.",
-      "Entrega em SP: identifique quem vai receber; se não estiver cadastrado, cadastre o recebedor no GIX.",
-      "No pedido, informe o código do recebedor no campo Destinatário da aba Entrega do Lançamento de Venda.",
-      "Cliente de outro estado retirando no balcão: operação interna — não cadastre endereço; selecione a retirada no balcão e mude a Natureza da Operação para 001 – Venda SP (F9).",
-      "Insira a observação legal da operação interna e confira se o campo Tributos ficou zerado.",
+      "Cliente com filial ou domicílio fiscal em São Paulo, ou entrega a terceiro identificado em SP: cadastre esse domicílio/recebedor no GIX e informe o código no campo Destinatário da aba Entrega.",
+      "Cliente sem endereço fiscal em SP, mas a mercadoria não sai de São Paulo (retira na loja ou entrega pelos nossos motoristas dentro de SP): não cadastre endereço nenhum; na aba TRANSPORTE marque Retira e mude a Natureza da Operação para 001 – Venda SP (F9). A nota sai como retirada no balcão, com o endereço do cadastro do cliente.",
+      "Insira a observação legal da operação interna, confira Tributos zerado e o CFOP começando com 5.",
       "Nunca cadastre endereço de entrega em SP repetindo o CNPJ do cliente de outro estado: a nota é rejeitada (Rejeição 185)."
     ],
     "manual_url": "https://tamandarett.github.io/painel-tamandare/treinamentos/gnre.html"
