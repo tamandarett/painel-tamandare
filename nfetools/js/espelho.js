@@ -21,7 +21,10 @@
 
   function alertaOrigem(nota) {
     if (nota.origem !== "pdf") return "";
-    var msg = "ℹ️ Dados extraídos do DANFE em PDF. Confira os valores antes de enviar ao cliente (quando disponível, prefira o arquivo XML). O ICMS-ST não é lido do PDF: se a nota tiver itens com ST, use o XML para o espelho sair completo.";
+    var msg = "ℹ️ Dados extraídos do DANFE em PDF. Confira os valores antes de enviar ao cliente (quando disponível, prefira o arquivo XML).";
+    if (nota.stRateado) {
+      msg += " O ICMS-ST foi lido do total da nota e rateado entre os itens.";
+    }
     if (nota.descontoRateado) {
       msg += " O desconto total da nota foi rateado entre os itens no padrão GIX.";
     }
@@ -129,7 +132,7 @@
         (U.r2(tot.vOutro) > 0 ? "<br>Outras despesas: <strong>" + U.brl(U.r2(tot.vOutro)) + "</strong>" : "") +
         (U.r2(tot.vIPI) > 0 ? "<br>IPI: <strong>" + U.brl(U.r2(tot.vIPI)) + "</strong>" : "") +
         (U.r2(tot.vICMSST) > 0
-          ? "<br>ICMS-ST retido anteriormente (itens CST 060): <strong>" + U.brl(U.r2(tot.vICMSST)) + "</strong>" +
+          ? "<br>ICMS-ST retido anteriormente: <strong>" + U.brl(U.r2(tot.vICMSST)) + "</strong>" +
             (U.r2(tot.vBCST) > 0 ? " · Base de cálculo do ICMS-ST: <strong>" + U.brl(U.r2(tot.vBCST)) + "</strong>" : "")
           : "") +
         "<br>Valor total da devolução: <strong>" + U.brl(vTotal) + "</strong>" +

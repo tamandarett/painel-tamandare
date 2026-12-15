@@ -114,11 +114,7 @@
     elCardUpload.classList.add("oculto");
     mostrarSelecao();
     if (novaNota.origem === "pdf") {
-      mostrarAvisoPopup(
-        "Dados extraídos do DANFE em PDF. Confira os valores antes de enviar ao cliente " +
-        "(quando disponível, prefira o arquivo XML). O ICMS-ST não é lido do PDF: se a nota " +
-        "tiver itens com ST, use o XML para o espelho sair completo."
-      );
+      mostrarAvisoPopup(View.alertaOrigem(novaNota).replace(/^ℹ️\s*/, ""));
     }
   }
 

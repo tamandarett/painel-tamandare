@@ -89,7 +89,11 @@
     for (var i = 0; i < Math.min(linhasTodas.length, 25); i++) {
       var t = linhasTodas[i].texto;
       if (/DANFE/i.test(t) || /CHAVE DE ACESSO/i.test(t)) break;
-      if (i > 2 && /LTDA|S\.?A\.?|ME|EPP|EIRELI|COM\b|TINTAS/i.test(t) && !/RECEBEMOS DE/i.test(t)) {
+      if (
+        i > 2 &&
+        /LTDA|S\.?A\.?|\bME\b|\bEPP\b|EIRELI|COM\b|TINTAS/i.test(t) &&
+        !/RECEBEMOS DE|DATA DE RECEBIMENTO|ASSINATURA DO RECEBEDOR/i.test(t)
+      ) {
         // Remove eventual "DANFE" colado na mesma linha
         var limpo = t.replace(/\bDANFE\b.*/i, "").trim();
         if (limpo.length > 5) {
@@ -175,7 +179,24 @@
       }
     }
 
+    // Totais de ICMS-ST (bloco "TOTAL DO ICMS / IPI"): o DANFE do GIX nao
+    // imprime o ST por item, so nos totais. Ordem: vBC, vICMS, vBCST, vST, vIPI.
+    var totalBCST = 0;
+    var totalST = 0;
+    var idxST = textos.findIndex(function (t) {
+      return /BASE DE C[ÁA]LCULO DO ICMS ST/i.test(t);
+    });
+    if (idxST >= 0 && idxST + 1 < textos.length) {
+      var numsST = textos[idxST + 1].match(/\d[\d.]*,\d{2}/g);
+      if (numsST && numsST.length >= 5) {
+        totalBCST = U.num(numsST[2]);
+        totalST = U.num(numsST[3]);
+      }
+    }
+
     return {
+      totalBCST: totalBCST,
+      totalST: totalST,
       numero: numero,
       emissao: emissao,
       chave: chave,
@@ -319,8 +340,11 @@
           var mAliq = dir.match(/ICMS\s+(\d[\d.]*,\d{2})%/i);
           if (mAliq) pICMS = U.num(mAliq[1]);
           var mValIcms = dir.match(/ICMS\s+(\d[\d.]*,\d{2})(?!\s*%)/gi);
-          if (mValIcms && mValIcms.length >= 2) {
-            vICMS = U.num(mValIcms[mValIcms.length - 1].replace(/ICMS\s+/i, ""));
+          var ultimoIcms = mValIcms
+            ? U.num(mValIcms[mValIcms.length - 1].replace(/ICMS\s+/i, ""))
+            : 0;
+          if (mValIcms && (mValIcms.length >= 2 || ultimoIcms !== vBC)) {
+            vICMS = ultimoIcms;
           } else if (numsDir.length >= 3 && !/CBS/i.test(dir)) {
             vICMS = U.num(numsDir[2]);
           }
@@ -404,6 +428,38 @@
     return true;
   }
 
+  // Rateia o ICMS-ST total entre os itens (proporcional ao vProd, centavos
+  // ajustados no ultimo item), ja que o DANFE nao traz o ST por item.
+  // Prefere itens com CST de ST (10/30/60/70); se nenhum, rateia entre todos.
+  function aplicarRateioST(itens, totalBCST, totalST) {
+    if ((!totalST || totalST <= 0) && (!totalBCST || totalBCST <= 0)) return false;
+    if (!itens.length) return false;
+
+    var comST = itens.filter(function (it) {
+      return /(10|30|60|70)$/.test(String(it.cst || ""));
+    });
+    var alvo = comST.length ? comST : itens;
+    var baseTotal = alvo.reduce(function (acc, it) {
+      return acc + it.vProd;
+    }, 0);
+    if (baseTotal <= 0) return false;
+
+    var acumBC = 0;
+    var acumST = 0;
+    alvo.forEach(function (it, idx) {
+      if (idx === alvo.length - 1) {
+        it.vBCST = U.r2(Math.max(0, totalBCST - acumBC));
+        it.vICMSST = U.r2(Math.max(0, totalST - acumST));
+      } else {
+        it.vBCST = U.r2((totalBCST * it.vProd) / baseTotal);
+        it.vICMSST = U.r2((totalST * it.vProd) / baseTotal);
+        acumBC = U.r2(acumBC + it.vBCST);
+        acumST = U.r2(acumST + it.vICMSST);
+      }
+    });
+    return true;
+  }
+
   async function parsePdfDanfe(arrayBuffer) {
     if (!global.pdfjsLib) {
       throw new Error("Biblioteca de leitura de PDF não carregada.");
@@ -439,10 +495,12 @@
     }
 
     var descontoRateado = aplicarRateioDesconto(itens, cab.totalDesc, cab.totalProd);
+    var stRateado = aplicarRateioST(itens, cab.totalBCST, cab.totalST);
 
     return {
       origem: "pdf",
       descontoRateado: descontoRateado,
+      stRateado: stRateado,
       ficticio: false,
       numero: cab.numero,
       emissao: cab.emissao,
