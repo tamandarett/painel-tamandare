@@ -200,7 +200,7 @@
     }
     if (U.r2(tot.vICMSST) > 0) {
       totaisLinhas.push(
-        "ICMS-ST retido anteriormente (CST 060): " + U.brl(U.r2(tot.vICMSST)) +
+        "ICMS-ST retido anteriormente: " + U.brl(U.r2(tot.vICMSST)) +
           (U.r2(tot.vBCST) > 0 ? "   |   Base de cálculo do ICMS-ST: " + U.brl(U.r2(tot.vBCST)) : "")
       );
     }
