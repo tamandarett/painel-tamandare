@@ -810,3 +810,43 @@ input[type=checkbox] {
     color: #2D3748;
   }
 }
+
+/* Pop-up de aviso (padrao visual da ferramenta, nunca o alert do navegador) */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(45, 55, 72, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 20px;
+}
+
+.modal-caixa {
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  padding: 24px;
+  max-width: 440px;
+  width: 100%;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.modal-caixa h3 {
+  font-size: 17px;
+  margin: 0 0 10px;
+  color: var(--vermelho);
+}
+
+.modal-caixa p {
+  font-size: 14px;
+  color: var(--texto);
+  line-height: 1.55;
+  margin: 0 0 18px;
+}
+
+.modal-caixa button {
+  width: 100%;
+  padding: 10px 15px;
+}
