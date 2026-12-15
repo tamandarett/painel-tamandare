@@ -57,6 +57,11 @@
 
         <div class="card">
             <div class="card-content">
+                <div class="alert-info">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <strong>Este tema está diretamente ligado à Rejeição 185.</strong> Antes de emitir a nota, leia também o manual <a href="rejeicao185.html">Rejeição 185 e entrega em outro estado na NF-e</a> — é ele que explica como informar corretamente quem vai receber a mercadoria, para a nota não ser rejeitada.
+                </div>
+
                 <p>Na venda para cliente de outro estado pode aparecer o <strong>diferencial de alíquota (DIFAL)</strong>, que é a diferença entre o ICMS do estado de destino e o ICMS interestadual. Nem sempre esse valor gera GNRE para a Tamandaré. Depende de quem está comprando e de onde a mercadoria será entregue.</p>
 
                 <div class="manual-section-title">Quando a GNRE é (e quando não é) da Tamandaré</div>
@@ -64,6 +69,15 @@
                     <li><strong>Cliente contribuinte de outro estado:</strong> não gera GNRE para a Tamandaré. Se o produto tem substituição tributária, o diferencial já está dentro do ICMS-ST destacado na nota. Se não tem ST, quem recolhe o DIFAL é o próprio cliente, para o estado dele.</li>
                     <li><strong>Cliente não contribuinte de outro estado, com entrega fora de São Paulo:</strong> o DIFAL é recolhido pela Tamandaré, via GNRE, para o estado de destino.</li>
                     <li><strong>Cliente de outro estado, com entrega dentro de São Paulo:</strong> a mercadoria é entregue e utilizada neste estado, então a operação é tratada como interna e <strong>não recolhe GNRE</strong> — desde que quem vai receber esteja identificado na nota, conforme o procedimento abaixo.</li>
+                </ul>
+
+
+                <div class="manual-section-title">Como saber se o produto tem ST</div>
+                <p>Olhe o <strong>CST</strong> do item no pedido ou na nota:</p>
+                <ul class="manual-list">
+                    <li><strong>CST 000:</strong> produto <strong>sem</strong> substituição tributária nesta operação.</li>
+                    <li><strong>CST 060:</strong> produto <strong>com</strong> ST — o ICMS já foi recolhido anteriormente.</li>
+                    <li><strong>CST 010:</strong> produto <strong>com</strong> ST cobrado nesta nota (comum na venda para outro estado).</li>
                 </ul>
 
                 <div class="manual-section-title">Entrega em São Paulo: procedimento</div>
@@ -86,7 +100,6 @@
                     <li>Campo Tributos zerado.</li>
                 </ul>
 
-                <p>Se a nota for rejeitada com a mensagem 185, siga o manual <a href="rejeicao185.html">Rejeição 185 e entrega em outro estado na NF-e</a>.</p>
             </div>
         </div>
     </div>
