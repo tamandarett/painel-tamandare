@@ -250,9 +250,11 @@
     y += dadosH + 3.5;
 
     // 7. Como emitir conforme o seu caso
+    var inter = U.ehInterestadual(nota);
+    var p = inter ? "6" : "5";
     var regras = [
       "• Contribuinte do ICMS: emita a devolução como espelho da nota original, destacando o ICMS (no total e em cada produto CST 000) com a mesma base e alíquota dos itens acima (proporcional na devolução parcial).",
-      "• Construtora não contribuinte: emita espelhando os elementos da nota original, mas sem destacar o ICMS. CFOP 5.210 se a obra é para terceiros; 5.949 se é obra própria. Se a construtora tiver atividade sujeita ao ICMS (contribuinte), devolve destacando o ICMS como no item acima.",
+      "• Construtora não contribuinte: emita espelhando os elementos da nota original, mas sem destacar o ICMS. CFOP " + p + ".210 se a obra é para terceiros; " + p + ".949 se é obra própria. Se a construtora tiver atividade sujeita ao ICMS (contribuinte), devolve destacando o ICMS como no item acima.",
       "• Simples Nacional: na devolução por NF-e (modelo 55), destaque a base de cálculo e o ICMS nos campos próprios utilizando o CSOSN 900 (Resolução CGSN nº 140/2018, art. 59, § 9º).",
       "• MEI (Estado de SP) ou cliente sem inscrição estadual: você não emite a nota — a Tamandaré Tintas emite a nota de entrada. Fale com a loja."
     ];
@@ -294,9 +296,11 @@
       margin: { left: margin, right: margin },
       head: [["Venda", "Uso e consumo", "Industrialização", "Comercialização"]],
       body: [
-        ["5.102 / CST 000", "5.556", "5.201", "5.202"],
-        ["5.405 / CST 060", "5.413", "5.410", "5.411"],
-        ["Construtora", { content: "5.210 (obra para terceiros)  ·  5.949 (obra própria)", colSpan: 3 }]
+        [p + ".102 / CST 000", p + ".556", p + ".201", p + ".202"],
+        inter
+          ? ["6.403 ou 6.404 / CST 010", "6.413", "6.410", "6.411"]
+          : ["5.405 / CST 060", "5.413", "5.410", "5.411"],
+        ["Construtora", { content: p + ".210 (obra para terceiros)  ·  " + p + ".949 (obra própria)", colSpan: 3 }]
       ],
       theme: "grid",
       styles: {
@@ -315,6 +319,20 @@
     });
 
     y = doc.lastAutoTable.finalY + 3.5;
+
+    if (inter && U.r2(tot.vICMSST) > 0) {
+      var notaST = doc.splitTextToSize(
+        "Devolução interestadual com ICMS-ST: o tratamento do ICMS-ST pode variar conforme o acordo entre os estados. Confirme com seu contador antes de emitir.",
+        contentW
+      );
+      garantirEspaco(notaST.length * 3.1 + 3.5);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(7.2);
+      doc.setTextColor(116, 66, 16);
+      doc.text(notaST, margin, y + 1.5);
+      y += notaST.length * 3.1 + 3.5;
+      doc.setTextColor(45, 55, 72);
+    }
 
     // 9. Embasamento legal + QR Code único
     garantirEspaco(3.5 + 18 + 3.5);

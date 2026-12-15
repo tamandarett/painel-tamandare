@@ -89,7 +89,19 @@
     };
   }
 
+  // Venda interestadual: algum item com CFOP comecando com 6 (ex.: 6.102, 6.404).
+  function ehInterestadual(nota) {
+    return !!(
+      nota &&
+      nota.itens &&
+      nota.itens.some(function (it) {
+        return String(it.cfop || "").indexOf("6") === 0;
+      })
+    );
+  }
+
   global.EspelhoUtils = {
+    ehInterestadual: ehInterestadual,
     esc: esc,
     decodificarEntidades: decodificarEntidades,
     num: num,
