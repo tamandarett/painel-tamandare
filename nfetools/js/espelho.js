@@ -135,7 +135,7 @@
         "<br>Valor total da devolução: <strong>" + U.brl(vTotal) + "</strong>" +
         "<br>Base de cálculo do ICMS: <strong>" + U.brl(U.r2(tot.vBC)) + "</strong> · Valor do ICMS: <strong>" + U.brl(U.r2(tot.vICMS)) + "</strong>" +
         (temIbsCbs
-          ? "<br>IBS / CBS proporcional (informativo): IBS <strong>" + U.brl(U.r2(tot.vIBS)) + "</strong> · CBS <strong>" + U.brl(U.r2(tot.vCBS)) + "</strong>"
+          ? "<br>IBS / CBS proporcional: IBS <strong>" + U.brl(U.r2(tot.vIBS)) + "</strong> · CBS <strong>" + U.brl(U.r2(tot.vCBS)) + "</strong>"
           : "") +
       "</div>" +
       "<h3>Dados Adicionais (informações complementares para a NF-e)</h3>" +

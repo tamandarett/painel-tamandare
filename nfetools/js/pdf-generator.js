@@ -205,7 +205,7 @@
       );
     }
     if (U.r2(tot.vIBS) > 0 || U.r2(tot.vCBS) > 0) {
-      totaisLinhas.push("IBS / CBS proporcional (informativo): IBS " + U.brl(U.r2(tot.vIBS)) + "   |   CBS " + U.brl(U.r2(tot.vCBS)));
+      totaisLinhas.push("IBS / CBS proporcional: IBS " + U.brl(U.r2(tot.vIBS)) + "   |   CBS " + U.brl(U.r2(tot.vCBS)));
     }
 
     var totH = totaisLinhas.length * 3.8 + 3;
