@@ -46,6 +46,15 @@
             margin: 18px 0;
             font-weight: 500;
         }
+        .alert-danger {
+            background-color: #fde8e8;
+            color: #9b1c1c;
+            border: 1px solid #f5c6c6;
+            padding: 12px 18px;
+            border-radius: 8px;
+            margin: 18px 0;
+            font-weight: 500;
+        }
         @media (max-width: 600px) {
             .card-content { padding: 15px; }
         }
@@ -100,6 +109,11 @@
                     <li>Campo Tributos zerado.</li>
                     <li>CFOP da nota emitida começando com <strong>5</strong> (operação interna em São Paulo). Se sair começando com 6, a nota foi tratada como interestadual: não envie, corrija antes.</li>
                 </ul>
+
+                <div class="alert-danger">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <strong>Atenção com o desconto:</strong> nas vendas para fora do estado, na maioria das vezes quem paga o custo total da operação — impostos e demais custos — é a Tamandaré Tintas. Com essas mudanças, é preciso prestar ainda mais atenção: <strong>evitem vender com desconto</strong> nessas vendas.
+                </div>
 
             </div>
         </div>
