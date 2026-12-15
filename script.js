@@ -184,7 +184,7 @@ let motorBusca = null;
 
 async function carregarBase() {
     try {
-        const res = await fetch("https://script.google.com/macros/s/AKfycbzgVw2IXifIBFgHGzlKqQ3kmHBQxuVHDuta2h5neJzwvPQsb3eaLADS0kJ6GrPBxKs/exec");
+        const res = await fetch("base-conhecimento.json"); // Base no proprio repositorio (antes: Apps Script/planilha)
         baseConhecimento = await res.json();
         motorBusca = new Fuse(baseConhecimento, { 
             useExtendedSearch: true, 

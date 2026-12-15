@@ -1,0 +1,614 @@
+[
+  {
+    "id": "ADMIN-CADASTRO-001",
+    "titulo": "Cadastro de Clientes (Pessoa Física e Jurídica)",
+    "area": "Administrativo",
+    "palavras_chave": [
+      "cadastro de cliente",
+      "cadastrar cpf",
+      "cadastrar cnpj",
+      "novo cliente",
+      "registro de cliente",
+      "dados obrigatorios",
+      "cadastro pessoa fisica",
+      "cadastro pessoa juridica",
+      "cadastramento",
+      "ficha de cliente",
+      "fichar cliente",
+      "colocar cliente no sistema",
+      "dados para nota",
+      "cliente sem email",
+      "email 123",
+      "cadastra",
+      "cnpj invalido",
+      "razão social",
+      "inscrição estadual",
+      "ie isento",
+      "ie produtor rural",
+      "dados de cobrança",
+      "telefone do cliente",
+      "endereço para entrega",
+      "casdastro",
+      "cadatrar"
+    ],
+    "resumo": "Orientações para realizar o cadastro padronizado de novos clientes no sistema, garantindo a coleta de dados obrigatórios para vendas e crédito.",
+    "passos": [
+      "Acesse o caminho CADASTRO PESSOA FÍSICA ou JURÍDICA no sistema.",
+      "Preencha obrigatoriamente Nome/Razão Social, CPF/CNPJ e IE (ou ISENTO para PJ).",
+      "Insira o endereço completo, telefone e e-mail do cliente.",
+      "Caso o cliente não tenha e-mail, preencha '123@123.com' na aba Principal.",
+      "No campo 'Aviso', registre o resultado da consulta, data e nome do responsável."
+    ],
+    "manual_url": "https://tamandarett.github.io/painel-tamandare/treinamentos/cadastrodeclientes.html"
+  },
+  {
+    "id": "CAIXA-LACRES-001",
+    "titulo": "Registro Digital de Lacres de Malotes",
+    "area": "Caixa",
+    "palavras_chave": [
+      "registro de lacre",
+      "lacre de malote",
+      "numero do lacre",
+      "confirmar lacre",
+      "sistema de lacres",
+      "seguranca malote",
+      "enviar malote",
+      "conferencia de lacre",
+      "lacre digital",
+      "lacre de plastico",
+      "numeração do malote",
+      "fechar malote",
+      "lacre errado",
+      "site de lacre",
+      "link do lacre",
+      "lacre nao entra",
+      "copiar lacre",
+      "colar lacre",
+      "borda vermelha lacre",
+      "erro de digitação lacre",
+      "laque",
+      "registrar lacre"
+    ],
+    "resumo": "Sistema digital para registro da numeração de lacres dos malotes, garantindo precisão, rastreabilidade e segurança no envio.",
+    "passos": [
+      "Acesse o link fornecido pela liderança para abrir o site de registro no navegador.",
+      "Digite a numeração no campo 'Número do Lacre' (proibido copiar e colar).",
+      "Confirme o número no campo 'Confirmar Lacre' e valide se a borda não ficou vermelha.",
+      "Selecione o nome da sua loja e digite seu nome no campo 'Operador'.",
+      "Clique em 'Registrar Lacre' e verifique a mensagem de sucesso antes de fechar."
+    ],
+    "manual_url": "https://tamandarett.github.io/painel-tamandare/treinamentos/lacres.html"
+  },
+  {
+    "id": "FISCAL-DEVOLUCAO-001",
+    "titulo": "Procedimento de Devolução de Mercadorias",
+    "area": "Fiscal",
+    "palavras_chave": [
+      "devolucao de mercadoria",
+      "nf de devolucao",
+      "nota de entrada",
+      "inscricao estadual",
+      "sintegra",
+      "devolver produto",
+      "cfop devolucao",
+      "desacordo comercial",
+      "emissao de nota",
+      "cliente devolvendo",
+      "estorno de venda",
+      "devolução total",
+      "devolução parcial",
+      "nota do cliente",
+      "devoluçao",
+      "divolucao",
+      "devoluçao de venda",
+      "devoluçao",
+      "recusa",
+      "recusa de mercadoria",
+      "conferencia",
+      "icms",
+      "recusa",
+      ""
+    ],
+    "resumo": "Orientações sobre as obrigações fiscais e emissão de notas para casos onde o cliente recebeu a mercadoria e deseja devolvê-la.",
+    "passos": [
+      "Consulte a Inscrição Estadual do cliente no site do SINTEGRA usando o CNPJ.",
+      "Se o destinatário possuir IE, ele deve obrigatoriamente emitir a NF de devolução.",
+      "Caso o cliente não possua IE, a própria loja emite a NF de entrada de devolução.",
+      "Confira se o CFOP da nota emitida pelo cliente está correto (ex: 5.202 ou 5.411).",
+      "Valide se valores de ICMS, descontos e impostos batem com a nota original."
+    ],
+    "manual_url": "https://tamandarett.github.io/painel-tamandare/treinamentos/devolucao.html"
+  },
+  {
+    "id": "FISCAL-RECUSA-001",
+    "titulo": "Procedimento de Recusa de Mercadoria",
+    "area": "Fiscal",
+    "palavras_chave": [
+      "recusa de mercadoria",
+      "recusa no verso",
+      "manifesto de recusa",
+      "nao recebeu",
+      "mercadoria nao entregue",
+      "recusar nota",
+      "desacordo na entrega",
+      "voltar mercadoria",
+      "cliente recusou",
+      "carro voltou",
+      "recusa na nota",
+      "escrever atrás da nota",
+      "manifestação de recusa",
+      "não aceitou",
+      "recusa de entrega"
+    ],
+    "resumo": "Procedimento fiscal para quando o cliente se recusa a receber a mercadoria no ato da entrega, sem dar entrada no estabelecimento.",
+    "passos": [
+      "O retorno da mercadoria deve ser acompanhado pela própria Nota Fiscal original emitida.",
+      "Garanta que o verso da 1ª via contenha a anotação do motivo da recusa assinada.",
+      "O destinatário deve manifestar a recusa no Portal da NF-e ou aplicativo da SEFAZ.",
+      "Verifique no sistema se o evento de 'Operação não Realizada' foi registrado."
+    ],
+    "manual_url": "https://tamandarett.github.io/painel-tamandare/treinamentos/devolucao.html"
+  },
+  {
+    "id": "ADMIN-VIAGEM-001",
+    "titulo": "Lançamento de Despesas de Viagem (GIX)",
+    "area": "Administrativo",
+    "palavras_chave": [
+      "despesa de viagem",
+      "reembolso",
+      "prestacao de contas",
+      "lancar recibo",
+      "pagamento a vista",
+      "pedagio",
+      "gasolina",
+      "refeicao",
+      "relatorio de despesa",
+      "fornecedor 2677",
+      "comprovante de viagem",
+      "dinheiro do pedagio",
+      "reembolsar motorista",
+      "despesa de entrega",
+      "alimentação",
+      "viagem",
+      "combustivel",
+      "nota de posto",
+      "ticket de pedagio",
+      "gix viagem",
+      "acerto de contas",
+      "viage",
+      "prestação de conta"
+    ],
+    "resumo": "Procedimento para registrar gastos de viagem no sistema GIX e organizar a documentação para prestação de contas.",
+    "passos": [
+      "Faça a transferência do valor gasto em Vendas Caixa -> Transferência -> Transferência.",
+      "No GIX, vá em Contas a Pagar -> Pagamento à Vista.",
+      "Use Fornecedor 2677, Tipo de Despesa 248 e Tipo de Documento RC.",
+      "Preencha o valor pago, competência e selecione a tesouraria da sua loja.",
+      "Grampeie na ordem: Cupons/Recibos > Relatório preenchido > Recibo da Baixa > Comprovante de Transferência."
+    ],
+    "manual_url": "https://tamandarett.github.io/painel-tamandare/treinamentos/despesasdeviagem.html"
+  },
+  {
+    "id": "FISCAL-TRANSFER-001",
+    "titulo": "Transferência de Mercadoria (Mesma Razão Social)",
+    "area": "Fiscal",
+    "palavras_chave": [
+      "transferencia de produto",
+      "mesma razao social",
+      "outras notas",
+      "natureza 009",
+      "custo medio",
+      "vendedor 1099",
+      "mover estoque",
+      "transferir tinta",
+      "loja para loja",
+      "marqui para marqui",
+      "tamandare para tamandaré",
+      "transferencia entre lojas",
+      "gix transferência",
+      "transferência",
+      "tranferencia",
+      "tranferir",
+      "pegar mercadoria"
+    ],
+    "resumo": "Regras para emissão de nota de transferência entre lojas do grupo que pertencem à mesma Razão Social.",
+    "passos": [
+      "Acesse a rotina de Outras Notas em Vendas -> Nota Fiscal -> Outras Notas.",
+      "Utilize o Vendedor 1099 e a Natureza 009 (Transferência entre lojas).",
+      "Configure a tabela de preços para '4 - Custo Médio'.",
+      "Se o preço aparecer zerado, solicite o custo médio à matriz e insira manualmente.",
+      "Finalize a nota para que a mercadoria possa ser transportada legalmente."
+    ],
+    "manual_url": "https://tamandarett.github.io/painel-tamandare/treinamentos/vendasentrelojas.html"
+  },
+  {
+    "id": "FISCAL-VENDA-001",
+    "titulo": "Venda entre Lojas (Razões Sociais Diferentes)",
+    "area": "Fiscal",
+    "palavras_chave": [
+      "venda entre lojas",
+      "razao social diferente",
+      "desconto interloja",
+      "tinta de maquina",
+      "desconto 30%",
+      "forma de pagamento ca",
+      "vendedor 1099",
+      "venda grupo",
+      "marqui para tamandare",
+      "tamandare para marqui",
+      "venda interloja",
+      "desconto maquina",
+      "carteira ca",
+      "vender para outra loja",
+      "venda interna",
+      "venda entre as lojas"
+    ],
+    "resumo": "Procedimento para circulação de mercadoria entre lojas com Razões Sociais distintas, tratando a operação como uma venda.",
+    "passos": [
+      "Acesse Vendas -> Lançamento de Vendas.",
+      "Defina a forma de pagamento obrigatoriamente como 'CA - Carteira'.",
+      "Para tintas de máquina, aplique 30% de desconto manual na aba 'Desconto'.",
+      "Para outros produtos (Parte B, C, Thinners), utilize o atalho F7 e aplique o valor do Custo Médio.",
+      "Importante: Não misture tintas de máquina com catalisadores no mesmo pedido."
+    ],
+    "manual_url": "https://tamandarett.github.io/painel-tamandare/treinamentos/vendasentrelojas.html"
+  },
+  {
+    "id": "CREDITO-ANALISE-001",
+    "titulo": "Análise de Crédito e Interpretação ACIAI",
+    "area": "Crédito",
+    "palavras_chave": [
+      "analise de credito",
+      "interpretar score",
+      "consulta aciai",
+      "protesto",
+      "cheque sem fundo",
+      "renda presumida",
+      "pagamento pontual",
+      "cadastro positivo",
+      "capacidade de pagamento",
+      "risco inadimplencia",
+      "score baixo",
+      "score alto",
+      "ver cpf",
+      "ver cnpj",
+      "restrição financeira",
+      "atraso médio",
+      "consulta spc",
+      "consulta serasa",
+      "limite de crédito",
+      "vender a prazo",
+      "analize de credito",
+      "liberar credito",
+      "avaliar cliente",
+      "liberar venda",
+      "cliente bom",
+      "bom cliente"
+    ],
+    "resumo": "Guia para interpretação dos dados da ACIAI e indicadores de score para aprovação ou recusa de vendas a prazo.",
+    "passos": [
+      "Avalie o Score (Pessoa Física): 800-1000 excelente, abaixo de 500 alto risco.",
+      "Em Pessoa Jurídica, verifique o Pagamento Pontual (acima de 85 pontos é excelente).",
+      "Cheque o Atraso Médio: acima de 30 dias indica tendência à inadimplência.",
+      "Verifique se há cheques devolvidos (motivos 12, 13 e 14) ou protestos ativos.",
+      "Observe o volume de consultas nos últimos 90 dias para detectar superendividamento."
+    ],
+    "manual_url": "https://tamandarett.github.io/painel-tamandare/treinamentos/analisedecredito.html"
+  },
+  {
+    "id": "FISCAL-GNRE-002",
+    "titulo": "Isenção de GNRE (Entrega em SP)",
+    "area": "Fiscal",
+    "palavras_chave": [
+      "gnre",
+      "isenção gnre",
+      "entrega em sp",
+      "cliente de fora",
+      "observação gnre",
+      "icms diferencial",
+      "rc 30071/2024",
+      "não pagar gnre"
+    ],
+    "resumo": "Passos para garantir a não aplicabilidade do GNRE em vendas para clientes de outros estados com entrega dentro de São Paulo.",
+    "passos": [
+      "Cadastre o endereço de entrega no Estado de São Paulo no GIX (o CEP é fundamental).",
+      "Insira a observação legal exata na venda justificando a operação interna (RC 30071/2024).",
+      "Altere a Natureza da Operação para '001 - Venda SP' (tecla F9).",
+      "Na aba Especiais, altere o Tipo para ICMS para 'Não Contribuinte'.",
+      "Confirme se o campo Tributos ficou zerado."
+    ],
+    "manual_url": "https://tamandarett.github.io/painel-tamandare/treinamentos/gnre.html"
+  },
+  {
+    "id": "ADMIN-CADASTRO-002",
+    "titulo": "Códigos de Restrição de Pagamento",
+    "area": "Administrativo",
+    "palavras_chave": [
+      "restrição de pagamento",
+      "bloquear cliente",
+      "codigo 00",
+      "codigo 01",
+      "codigo 02",
+      "codigo 03",
+      "codigo 04",
+      "codigo 05",
+      "cliente com restricao",
+      "bloquear prazo",
+      "vender a vista",
+      "bloqueio devo usar",
+      "travar cadastro",
+      "restrição fiscal",
+      "cliente devendo",
+      "cliente com restrição"
+    ],
+    "resumo": "Guia rápido de qual código de restrição aplicar no cadastro do cliente dependendo da análise de crédito ou falta de dados.",
+    "passos": [
+      "00 (Sem consulta): Bloqueia prazo, libera à vista. Usar quando não houver consulta.",
+      "02 (Cliente sem e-mail): Bloqueia Vale e Carteira. Usar quando cliente não informa e-mail.",
+      "03 (Cliente com restrição): Bloqueia prazo. Usar para restrições financeiras.",
+      "04 (Apenas DP): Libera apenas depósito em conta com NF.",
+      "05 (Apenas com nota): Exige NF para todas as compras, bloqueia Vale.",
+      "Em caso de múltiplas condições, aplique sempre a restrição mais rigorosa."
+    ],
+    "manual_url": "https://tamandarett.github.io/painel-tamandare/treinamentos/cadastrodeclientes.html"
+  },
+  {
+    "id": "ADMIN-CADASTRO-003",
+    "titulo": "Cadastro de Cliente Sem E-mail",
+    "area": "Administrativo",
+    "palavras_chave": [
+      "cliente sem email",
+      "cadastro sem email",
+      "nao tem email",
+      "email 123",
+      "bloquear vale",
+      "bloquear carteira",
+      "restrição 02"
+    ],
+    "resumo": "Procedimento obrigatório para clientes que não possuem ou não querem informar o e-mail, limitando as formas de pagamento.",
+    "passos": [
+      "Preencha o campo E-mail na aba Principal com '123@123.com'.",
+      "Na aba Vendas -> Restrição de Pagamento, aplique o código '02 - Cliente sem e-mail'.",
+      "Deixe o campo 'E-mail envio NF-e' em branco.",
+      "Formas de pagamento como Vale (VL) e Nota em Carteira (CA) ficarão bloqueadas.",
+      "Para vendas faturadas, a via da NF deve ser assinada e entregue com boleto fisicamente."
+    ],
+    "manual_url": "https://tamandarett.github.io/painel-tamandare/treinamentos/cadastrodeclientes.html"
+  },
+  {
+    "id": "FISCAL-DEVOLUCAO-002",
+    "titulo": "Diferença entre Devolução e Recusa",
+    "area": "Fiscal",
+    "palavras_chave": [
+      "devolução x recusa",
+      "diferenca devolucao recusa",
+      "quando é recusa",
+      "quando é devolucao",
+      "cliente nao aceitou"
+    ],
+    "resumo": "Critério fiscal para diferenciar quando uma operação de retorno de mercadoria é classificada como Devolução ou como Recusa.",
+    "passos": [
+      "DEVOLUÇÃO: Ocorre quando o cliente recebe a mercadoria (dá entrada no estabelecimento) e depois decide devolver.",
+      "RECUSA: Ocorre quando o cliente não aceita a mercadoria no ato da entrega (a mercadoria não entra no estabelecimento).",
+      "Na recusa, a mercadoria volta com a própria NF de origem, com o motivo anotado no verso."
+    ],
+    "manual_url": "https://tamandarett.github.io/painel-tamandare/treinamentos/devolucao.html"
+  },
+  {
+    "id": "FISCAL-DEVOLUCAO-003",
+    "titulo": "CFOPs para Notas de Devolução",
+    "area": "Fiscal",
+    "palavras_chave": [
+      "cfop devolucao",
+      "qual cfop usar",
+      "cfop 5556",
+      "cfop 5413",
+      "cfop 5202",
+      "cfop 5411",
+      "corrigir cfop cliente",
+      "tabela cfop",
+      "cfop para devolucao",
+      "cfop"
+    ],
+    "resumo": "Tabela de conferência de CFOPs que o cliente deve utilizar ao emitir uma Nota Fiscal de devolução para a loja.",
+    "passos": [
+      "Se a venda foi 5.102 (Uso/Consumo), a devolução deve ser 5.556.",
+      "Se a venda foi 5.405 (Uso/Consumo com ST), a devolução deve ser 5.413.",
+      "Se a venda foi 5.102 (Comercialização), a devolução deve ser 5.202.",
+      "Se a venda foi 5.405 (Comercialização com ST), a devolução deve ser 5.411.",
+      "Notas emitidas pelo cliente com CFOP errado impedirão a entrada no sistema."
+    ],
+    "manual_url": "https://tamandarett.github.io/painel-tamandare/treinamentos/devolucao.html"
+  },
+  {
+    "id": "FISCAL-VENDA-002",
+    "titulo": "Aplicação do Preço de Custo Médio (F7)",
+    "area": "Fiscal",
+    "palavras_chave": [
+      "preço de custo",
+      "custo medio",
+      "como ver o custo",
+      "atalho f7",
+      "desconto f7",
+      "margem f7",
+      "venda entre lojas custo",
+      "transferir produto",
+      "tintas sem ser maquina"
+    ],
+    "resumo": "Passos para consultar e aplicar o preço de custo médio em vendas de produtos que não são tintas de máquina (Parte B, Thinners, etc.) entre lojas.",
+    "passos": [
+      "Clique sobre o produto na tela de venda.",
+      "Pressione o atalho F7 (Margem).",
+      "Clique no ícone da Lupa (Detalhes) e depois no ícone % (Negociar).",
+      "Clique no ícone Positivo (Autorizar).",
+      "Substitua o 'Preço negociado' pelo valor do Custo Médio exibido na tela."
+    ],
+    "manual_url": "https://tamandarett.github.io/painel-tamandare/treinamentos/vendasentrelojas.html"
+  },
+  {
+    "id": "CREDITO-ANALISE-002",
+    "titulo": "ACIAI (PJ) - Pagamento Pontual e Atraso Médio",
+    "area": "Crédito",
+    "palavras_chave": [
+      "pagamento pontual",
+      "atraso medio",
+      "analise de empresa",
+      "aciai pj",
+      "ver se empresa paga em dia",
+      "score empresa",
+      "dias de atraso"
+    ],
+    "resumo": "Como interpretar os indicadores de pontualidade e média de atraso para empresas (Pessoa Jurídica) no relatório da ACIAI.",
+    "passos": [
+      "Pagamento Pontual: Acima de 85 pontos indica excelente pagadora. Entre 60 e 85 indica bom comportamento, mas com atrasos pontuais. Abaixo de 60 exige cautela.",
+      "Atraso Médio: 0-5 dias é quase pontual. 6-15 dias exige atenção. 16-30 dias é preocupante.",
+      "Atraso médio acima de 30 dias indica tendência clara à inadimplência (alto risco)."
+    ],
+    "manual_url": "https://tamandarett.github.io/painel-tamandare/treinamentos/analisedecredito.html"
+  },
+  {
+    "id": "CREDITO-ANALISE-003",
+    "titulo": "ACIAI (PF/PJ) - Motivos de Cheques Devolvidos",
+    "area": "Crédito",
+    "palavras_chave": [
+      "cheque devolvido",
+      "motivo 11",
+      "motivo 12",
+      "motivo 13",
+      "motivo 14",
+      "cheque sem fundo",
+      "cheque sustado",
+      "aciai cheque"
+    ],
+    "resumo": "Interpretação da gravidade dos motivos de devolução de cheques nas consultas da ACIAI.",
+    "passos": [
+      "Motivo 11 (Sem fundos - 1ª apresentação): Aceitável com cautela, dependendo do restante do cadastro.",
+      "Motivo 12 (Sem fundos - 2ª apresentação): Grave, risco elevado.",
+      "Motivo 13 (Conta encerrada): Grave, risco elevado.",
+      "Motivo 14 (Prática espúria/fraude): Risco elevadíssimo, reprovação imediata.",
+      "Cheques sustados frequentes exigem investigação por risco de má-fé."
+    ],
+    "manual_url": "https://tamandarett.github.io/painel-tamandare/treinamentos/analisedecredito.html"
+  },
+  {
+    "id": "CARTA-DE-CORRECAO",
+    "titulo": "Carta de Coreção - CC-e",
+    "area": "Fiscal",
+    "palavras_chave": [
+      "Carta",
+      "correcao",
+      "Carta de Correcao",
+      "CC-e",
+      "Nota Fiscal",
+      "Correcao",
+      "Fiscal",
+      "CFOP",
+      "Endereco",
+      "Razao Social",
+      "Transportador",
+      "Descricao de Produto",
+      "Informacoes Complementares",
+      "Ajuste",
+      "Erros"
+    ],
+    "resumo": "Manual orienta como utilizar a Carta de Correção no GIX para corrigir erros formais em notas fiscais.",
+    "passos": [
+      "Acesse Fiscal > Carta de Correção > Gerar.",
+      "Clique em “Novo”, informe a loja e a nota fiscal.",
+      "Selecione o código da correção, descreva o ajuste de forma clara e objetiva e finalize a emissão da CC-e."
+    ],
+    "manual_url": "https://tamandarett.github.io/painel-tamandare/treinamentos/cce.html"
+  },
+  {
+    "id": "ABASTECIMENTO",
+    "titulo": "Abastecimento de Veículo",
+    "area": "Operacional",
+    "palavras_chave": [
+      "carro",
+      "combustivél",
+      "gasolina",
+      "alcool",
+      "oleo",
+      "troca de óleo",
+      "posto de gasolina",
+      "posto"
+    ],
+    "resumo": "Manual de procedimentos para abastecimento de veículos da frota via Ticketlog, incluindo regras de senha, KM e compra de óleo.",
+    "passos": "",
+    "manual_url": "https://tamandarett.github.io/painel-tamandare/treinamentos/abastecimento.html"
+  },
+  {
+    "id": "COMPRAS",
+    "titulo": "Manual de Compras das Lojas",
+    "area": "Operacional",
+    "palavras_chave": [
+      "mercado",
+      "manutenção",
+      "compras",
+      "borracharia",
+      "notas",
+      "fornecedores"
+    ],
+    "resumo": "Este manual tem como objetivo padronizar as compras realizadas diretamente pelas lojas",
+    "passos": "",
+    "manual_url": "https://tamandarett.github.io/painel-tamandare/treinamentos/compras.html"
+  },
+  {
+    "id": "VENDAS",
+    "titulo": "Vendas para Prefeituras e Órgãos Públicos",
+    "area": "Vendas",
+    "palavras_chave": [
+      "retenção de impostos",
+      "prefeituras",
+      "órgãos públicos",
+      "tributos federais",
+      "legislação vigente",
+      "desconto automático",
+      "valor retido",
+      "cliente",
+      "venda",
+      "governo",
+      "municipal",
+      "receita",
+      "fiscal",
+      "operação interna",
+      "alíquota"
+    ],
+    "resumo": "Informa sobre a retenção de alguns impostos em todas as vendas realizadas para prefeituras e alguns órgãos públicos",
+    "passos": "",
+    "manual_url": "https://tamandarett.github.io/painel-tamandare/treinamentos/vendaorgaos.html"
+  },
+  {
+    "id": "FISCAL-REJEICAO-185",
+    "titulo": "Rejeição 185 e Entrega em Outro Estado na NF-e",
+    "area": "Fiscal",
+    "palavras_chave": [
+      "rejeicao 185",
+      "erro 185",
+      "nota rejeitada",
+      "nfe rejeitada",
+      "local de entrega",
+      "entrega em outro estado",
+      "entrega endereco diferente",
+      "cnpj local de entrega",
+      "cnpj nao cadastrado receita federal",
+      "nt 2026.007",
+      "destinatario entrega",
+      "inscricao por estados",
+      "inscricao estadual outro estado",
+      "entrega para terceiro",
+      "entrega construtora obra",
+      "sefaz rejeitou nota",
+      "reenviar nota sefaz"
+    ],
+    "resumo": "A SEFAZ confere o CNPJ/CPF do local de entrega (NT 2026.007). Se quem vai receber não tiver cadastro naquele endereço/UF, a NF-e é rejeitada com a mensagem 185. A correção é incluir o recebedor no sistema e informá-lo no campo Destinatário da aba Entrega do pedido.",
+    "passos": [
+      "Confirme com o cliente quem vai receber a mercadoria e o CNPJ ou CPF do endereço de entrega.",
+      "Se o recebedor ainda não estiver no sistema, inclua o cadastro dele no GIX (Cadastros / Clientes).",
+      "Cancele a nota rejeitada e refaça o pedido informando o código do recebedor no campo Destinatário da aba Entrega do Lançamento de Venda.",
+      "Fature novamente.",
+      "Entrega em outro estado para o próprio cliente: cadastre a inscrição estadual dele nesse estado na aba Inscrição por Estados e reenvie a nota em Fiscal / SPED / Nota fiscal eletrônica / Reenviar nota SEFAZ."
+    ],
+    "manual_url": "https://tamandarett.github.io/painel-tamandare/treinamentos/rejeicao185.html"
+  }
+]
